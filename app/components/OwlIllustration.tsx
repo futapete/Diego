@@ -1,6 +1,6 @@
 export function Portrait() {
   return (
-    <div className="relative mx-auto w-full max-w-[260px] shrink-0 [perspective:900px] md:mx-0 md:ml-auto md:max-w-[300px]">
+    <div className="relative mx-auto w-full max-w-[260px] shrink-0 [perspective:900px] md:mx-0 md:mr-10 md:ml-auto md:max-w-[300px]">
       <div className="pointer-events-none absolute inset-x-8 top-16 bottom-10 rounded-full bg-yellow-400/40 blur-3xl" aria-hidden />
       <img
         src="/diego-portrait.png"

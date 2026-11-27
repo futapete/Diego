@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { Workflow } from "lucide-react";
 import { projects } from "./data/projects";
 import { certifications } from "./data/certifications";
@@ -41,14 +42,12 @@ export default function Home() {
             <div className="space-y-6">
               <div>
                 <h1 className="font-[family-name:var(--font-pixel)] text-5xl leading-none font-medium tracking-tight md:text-7xl">
-                  Diego Leo
+                  Diego
                 </h1>
-                <p className="mt-3 font-[family-name:var(--font-pixel)] text-2xl md:text-3xl">
-                  Full-Stack Developer <span className="role-caret">|</span>
-                </p>
+                <RoleTypewriter />
               </div>
               <p className="max-w-xl text-[15px] leading-relaxed text-zinc-500">
-                Computer Science graduate building ecommerce platforms, admin tools, and desktop systems for day-to-day business operations. I work across interfaces, backend logic, databases, and network systems, with Cisco, TP-Link Omada, and Dahua credentials plus hands-on Omada and VSOL fiber work.
+                Focused on building ecommerce platforms, admin tools, and desktop systems that support day-to-day business operations. I work across frontend interfaces, backend development, database management, and network infrastructure, combining software development expertise with hands-on experience in Cisco, TP-Link Omada, Dahua systems, and VSOL fiber solutions.
               </p>
               <div className="flex flex-wrap gap-x-6 gap-y-2 text-[12px] font-medium tracking-[0.16em] text-zinc-500 uppercase">
                 <a href="https://github.com/futapete" target="_blank" rel="noopener noreferrer" className="hover:text-foreground">GitHub ↗</a>
@@ -120,6 +119,49 @@ export default function Home() {
         </div>
       </footer>
     </div>
+  );
+}
+
+const roles = ["Software Developer", "Technical Consultant"];
+
+function RoleTypewriter() {
+  const [text, setText] = useState("");
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [deleting, setDeleting] = useState(false);
+
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      setText(roles[0]);
+      return;
+    }
+
+    const full = roles[roleIndex];
+    const atFull = text === full;
+    const delay = deleting ? 42 : atFull ? 1300 : 85;
+
+    const timer = window.setTimeout(() => {
+      if (!deleting && atFull) {
+        setDeleting(true);
+        return;
+      }
+      if (deleting && text.length === 0) {
+        setDeleting(false);
+        setRoleIndex((index) => (index + 1) % roles.length);
+        return;
+      }
+      const nextLength = text.length + (deleting ? -1 : 1);
+      setText(full.slice(0, nextLength));
+    }, delay);
+
+    return () => window.clearTimeout(timer);
+  }, [text, deleting, roleIndex]);
+
+  return (
+    <p className="mt-3 min-h-[1.2em] max-w-xl font-[family-name:var(--font-pixel)] text-2xl leading-tight md:text-3xl" aria-label="Software Developer and Technical Consultant">
+      {text}
+      <span className="role-caret">|</span>
+    </p>
   );
 }
 

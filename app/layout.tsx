@@ -20,7 +20,7 @@ const pixel = Pixelify_Sans({
 
 export const metadata: Metadata = {
   title: "Diego Leo Yodico",
-  description: "Portfolio of Diego Leo Yodico",
+  description: "Software Developer and Technical Consultant focused on ecommerce platforms, admin tools, desktop systems, and network infrastructure.",
 };
 
 export default function RootLayout({
