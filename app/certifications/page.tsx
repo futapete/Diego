@@ -6,7 +6,7 @@ import { certificationGroups, certifications } from "../data/certifications";
 
 export const metadata: Metadata = {
   title: "Certifications — Diego Leo Yodico",
-  description: "Networking, security, surveillance, and programming certifications.",
+  description: "Programming, networking, and security certifications.",
 };
 
 export default function CertificationsPage() {

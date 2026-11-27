@@ -13,6 +13,11 @@ export interface Certification {
 
 export const certificationGroups: { id: CertificationCategory; title: string; summary: string }[] = [
   {
+    id: "programming",
+    title: "Programming & Development",
+    summary: "C++ programming credentials and related development training.",
+  },
+  {
     id: "networking",
     title: "Networking & Infrastructure",
     summary: "Cisco and TP-Link Omada credentials, alongside hands-on VSOL fiber work.",
@@ -21,11 +26,6 @@ export const certificationGroups: { id: CertificationCategory; title: string; su
     id: "security",
     title: "Security & Surveillance",
     summary: "Dahua access control and IP video surveillance certifications.",
-  },
-  {
-    id: "programming",
-    title: "Programming & Development",
-    summary: "C++ programming credentials and related development training.",
   },
 ];
 

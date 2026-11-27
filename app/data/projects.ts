@@ -46,7 +46,7 @@ export const projects = [
   },
   {
     id: 1,
-    title: "E-Commerce Platform",
+    title: "KG3 Computer Trading",
     description: "A Laravel-based ecommerce platform with product catalog, cart, checkout flow, and order management tools.",
     category: "Full-Stack Web App",
     image: "/projects/ecommerce/home.png",

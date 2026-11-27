@@ -51,9 +51,9 @@ export function Navigation() {
     <nav className="fixed top-0 right-0 left-0 z-50 border-b border-zinc-200/80 bg-background/90 backdrop-blur-md dark:border-zinc-800/80">
       <div className="mx-auto max-w-6xl px-4 sm:px-5">
         <div className="flex h-12 items-center justify-between gap-3 sm:h-14">
-          <Link href="/" className="shrink-0 text-sm font-semibold tracking-tight">
-            <span className="sm:hidden">Diego</span>
-            <span className="hidden sm:inline">Diego Leo Yodico</span>
+          <Link href="/" className="shrink-0" aria-label="Diego Leo Yodico">
+            <img src="/logo-on-light.png" alt="" className="h-8 w-auto dark:hidden" />
+            <img src="/logo-on-dark.png" alt="" className="hidden h-8 w-auto dark:block" />
           </Link>
           <div className="hidden min-w-0 flex-1 items-center justify-end gap-5 self-stretch text-[13px] whitespace-nowrap text-zinc-500 sm:flex dark:text-zinc-400">
             {links.map((link) =>
