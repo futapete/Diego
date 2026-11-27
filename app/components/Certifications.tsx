@@ -1,125 +1,127 @@
 "use client";
 
-import { useState } from "react";
-import Image from "next/image";
-import { Award, ExternalLink } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "cn";
-import {
-  Card,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { useRef, useState } from "react";
 import type { Certification } from "../data/certifications";
 
 export function Certifications({ certs }: { certs: Certification[] }) {
-  const [active, setActive] = useState<Certification | null>(null);
+  const scroller = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [open, setOpen] = useState<Certification | null>(null);
+
+  function sync() {
+    const el = scroller.current;
+    if (!el || window.matchMedia("(min-width: 768px)").matches) return;
+    const origin = el.getBoundingClientRect().left;
+    let nearest = 0;
+    let best = Number.POSITIVE_INFINITY;
+    [...el.children].forEach((card, index) => {
+      const distance = Math.abs(card.getBoundingClientRect().left - origin);
+      if (distance < best) {
+        best = distance;
+        nearest = index;
+      }
+    });
+    setActiveIndex(nearest);
+  }
+
+  function go(index: number) {
+    const el = scroller.current;
+    const card = el?.children[index] as HTMLElement | undefined;
+    if (!el || !card) return;
+    const left = card.getBoundingClientRect().left - el.getBoundingClientRect().left + el.scrollLeft;
+    el.scrollTo({ left, behavior: "smooth" });
+    setActiveIndex(index);
+  }
 
   return (
-    <>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {certs.map((cert) => (
-          <Card
+    <div>
+      <div
+        ref={scroller}
+        onScroll={sync}
+        className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-4 [-ms-overflow-style:none] [scrollbar-width:none] md:mx-0 md:grid md:snap-none md:grid-cols-2 md:gap-8 md:overflow-visible md:px-0 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden"
+      >
+        {certs.map((cert, index) => (
+          <button
             key={cert.title}
-            role="button"
-            tabIndex={0}
-            onClick={() => setActive(cert)}
-            onKeyDown={(event) => {
-              if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                setActive(cert);
-              }
-            }}
-            className="h-full cursor-pointer text-left transition-shadow hover:ring-primary/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            type="button"
+            onClick={() => setOpen(cert)}
+            className="w-[86%] shrink-0 snap-start border border-zinc-200 bg-background text-left active:scale-[0.99] md:w-auto md:shrink md:active:scale-100 dark:border-zinc-800"
           >
-            <div className="bg-muted px-4">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-background">
-                <Image
-                  src={cert.image}
-                  alt=""
-                  fill
-                  className="object-contain p-3"
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 320px"
-                />
-              </div>
+            <div className="border-b border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900">
+              <img src={cert.image} alt="" className="aspect-[4/3] w-full object-contain p-3" />
             </div>
-            <CardHeader>
-              <Badge variant="secondary">{cert.issuer}</Badge>
-              <CardTitle className="line-clamp-2">{cert.title}</CardTitle>
-              {cert.validThrough ? (
-                <CardDescription>Valid through {cert.validThrough}</CardDescription>
-              ) : (
-                <CardDescription>Certificate</CardDescription>
-              )}
-            </CardHeader>
-            <CardFooter className="text-sm font-medium text-foreground">
-              <Award className="mr-2 size-4" />
-              View certificate
-            </CardFooter>
-          </Card>
+            <div className="p-4">
+              <div className="flex items-baseline justify-between gap-3">
+                <p className="text-[11px] font-medium tracking-[0.14em] text-zinc-400 uppercase">{cert.issuer}</p>
+                <span className="font-[family-name:var(--font-pixel)] text-zinc-300">0{index + 1}</span>
+              </div>
+              <h3 className="mt-2 text-lg font-semibold tracking-tight">{cert.title}</h3>
+              <p className="mt-2 text-sm text-zinc-500">{cert.validThrough ? `Valid through ${cert.validThrough}` : "Certificate"}</p>
+              <p className="mt-5 flex items-center justify-between text-[11px] font-medium tracking-[0.14em] uppercase">
+                View certificate
+                <span aria-hidden="true">↗</span>
+              </p>
+            </div>
+          </button>
         ))}
       </div>
 
-      <Dialog open={active !== null} onOpenChange={(open) => !open && setActive(null)}>
-        <DialogContent className="sm:max-w-3xl">
-          {active && (
-            <>
-              <DialogHeader>
-                <DialogTitle>{active.title}</DialogTitle>
-                <DialogDescription>
-                  {active.issuer}
-                  {active.validThrough ? ` · Valid through ${active.validThrough}` : ""}
-                  {active.credentialId ? ` · ${active.credentialId}` : ""}
-                </DialogDescription>
-              </DialogHeader>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-muted">
-                <Image
-                  src={active.image}
-                  alt={active.title}
-                  fill
-                  className="object-contain"
-                  sizes="(max-width: 768px) 100vw, 768px"
-                />
-              </div>
-              <DialogFooter>
-                {active.pdf && (
-                  <a
-                    href={active.pdf}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={buttonVariants()}
-                  >
-                    Open PDF
-                    <ExternalLink />
-                  </a>
-                )}
-                {active.link && (
-                  <a
-                    href={active.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={buttonVariants({ variant: active.pdf ? "outline" : "default" })}
-                  >
-                    {active.pdf ? "Verify" : "View credential"}
-                    <ExternalLink />
-                  </a>
-                )}
-              </DialogFooter>
-            </>
-          )}
-        </DialogContent>
-      </Dialog>
-    </>
+      <div className="mt-4 flex items-center justify-between gap-4 md:hidden">
+        <p className="text-[11px] tracking-[0.16em] text-zinc-400 uppercase">Swipe</p>
+        <div className="flex items-center gap-2">
+          {certs.map((cert, index) => (
+            <button
+              key={cert.title}
+              type="button"
+              aria-label={cert.title}
+              aria-current={index === activeIndex ? "true" : undefined}
+              onClick={() => go(index)}
+              className={`h-2 rounded-full transition-all ${index === activeIndex ? "w-6 bg-foreground" : "w-2 bg-zinc-300 dark:bg-zinc-700"}`}
+            />
+          ))}
+        </div>
+      </div>
+
+      {open && (
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-background">
+          <div className="mx-auto flex min-h-full max-w-3xl flex-col px-4 py-5 sm:px-5">
+            <div className="flex items-center justify-between gap-4">
+              <p className="text-[11px] font-medium tracking-[0.16em] text-zinc-400 uppercase">Certificate</p>
+              <button type="button" onClick={() => setOpen(null)} className="border border-zinc-300 px-3 py-2 text-sm dark:border-zinc-700">
+                Close
+              </button>
+            </div>
+            <h2 className="mt-6 text-2xl font-semibold tracking-tight">{open.title}</h2>
+            <p className="mt-2 text-sm break-words text-zinc-500">
+              {open.issuer}
+              {open.validThrough ? ` · Valid through ${open.validThrough}` : ""}
+              {open.credentialId ? ` · ${open.credentialId}` : ""}
+            </p>
+            <div className="mt-6 border border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900">
+              <img src={open.image} alt={open.title} className="max-h-[70vh] w-full object-contain" />
+            </div>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              {open.pdf && (
+                <a href={open.pdf} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between bg-foreground px-5 py-4 text-sm font-medium text-background">
+                  Open PDF
+                  <span aria-hidden="true">↗</span>
+                </a>
+              )}
+              {open.link && (
+                <a
+                  href={open.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between border border-zinc-300 px-5 py-4 text-sm font-medium dark:border-zinc-700"
+                >
+                  {open.pdf ? "Verify" : "View credential"}
+                  <span aria-hidden="true">↗</span>
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
   );
 }
