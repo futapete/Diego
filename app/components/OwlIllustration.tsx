@@ -1,29 +1,12 @@
-"use client";
-
-import { motion } from "framer-motion";
-
-export function OwlIllustration() {
+export function Portrait() {
   return (
-    <motion.div
-      className="relative mx-auto w-full max-w-xs shrink-0 md:max-w-sm"
-      initial={{ opacity: 0, y: 22 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-    >
-      <div className="relative">
-        <div
-          className="pointer-events-none absolute inset-8 rounded-full bg-[#C7D0C0]/25 blur-3xl"
-          aria-hidden
-        />
-        <object
-          data="/owl.svg"
-          type="image/svg+xml"
-          width={420}
-          height={520}
-          className="relative h-auto w-full drop-shadow-[0_24px_48px_rgba(15,23,42,0.12)]"
-          aria-label="Owl illustration"
-        />
-      </div>
-    </motion.div>
+    <div className="relative mx-auto w-full max-w-[260px] shrink-0 [perspective:900px] md:mx-0 md:ml-auto md:max-w-[300px]">
+      <div className="pointer-events-none absolute inset-x-8 top-16 bottom-10 rounded-full bg-yellow-400/40 blur-3xl" aria-hidden />
+      <img
+        src="/diego-portrait.png"
+        alt="Diego Leo Yodico"
+        className="portrait-idle relative ml-auto h-auto w-full object-contain"
+      />
+    </div>
   );
 }

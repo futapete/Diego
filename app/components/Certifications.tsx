@@ -1,101 +1,125 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Award, ExternalLink } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "cn";
+import {
+  Card,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import type { Certification } from "../data/certifications";
 
-interface Certification {
-  title: string;
-  issuer: string;
-  image: string;
-  link: string;
-}
-
-interface CertificationsProps {
-  certs: Certification[];
-}
-
-export function Certifications({ certs }: CertificationsProps) {
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
-  const [showLeftArrow, setShowLeftArrow] = useState(false);
-  const [showRightArrow, setShowRightArrow] = useState(true);
-
-  const checkScroll = () => {
-    if (scrollContainerRef.current) {
-      const { scrollLeft, scrollWidth, clientWidth } = scrollContainerRef.current;
-      setShowLeftArrow(scrollLeft > 0);
-      setShowRightArrow(scrollLeft < scrollWidth - clientWidth - 10);
-    }
-  };
-
-  useEffect(() => {
-    checkScroll();
-    window.addEventListener("resize", checkScroll);
-    return () => window.removeEventListener("resize", checkScroll);
-  }, []);
-
-  const scroll = (direction: "left" | "right") => {
-    if (scrollContainerRef.current) {
-      const { clientWidth } = scrollContainerRef.current;
-      const scrollAmount = clientWidth / 2;
-      scrollContainerRef.current.scrollBy({
-        left: direction === "left" ? -scrollAmount : scrollAmount,
-        behavior: "smooth",
-      });
-    }
-  };
+export function Certifications({ certs }: { certs: Certification[] }) {
+  const [active, setActive] = useState<Certification | null>(null);
 
   return (
-    <div className="relative group">
-      {showLeftArrow && (
-        <button
-          onClick={() => scroll("left")}
-          className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 z-10 p-2 bg-background/80 backdrop-blur-sm border border-zinc-200 dark:border-zinc-800 rounded-full shadow-lg text-zinc-600 dark:text-zinc-400 hover:text-foreground transition-all opacity-0 group-hover:opacity-100 hidden md:flex"
-          aria-label="Scroll left"
-        >
-          <ChevronLeft size={24} />
-        </button>
-      )}
-
-      {showRightArrow && (
-        <button
-          onClick={() => scroll("right")}
-          className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 z-10 p-2 bg-background/80 backdrop-blur-sm border border-zinc-200 dark:border-zinc-800 rounded-full shadow-lg text-zinc-600 dark:text-zinc-400 hover:text-foreground transition-all opacity-0 group-hover:opacity-100 hidden md:flex"
-          aria-label="Scroll right"
-        >
-          <ChevronRight size={24} />
-        </button>
-      )}
-
-      <div
-        ref={scrollContainerRef}
-        onScroll={checkScroll}
-        className="flex gap-6 overflow-x-auto pb-8 snap-x snap-mandatory scrollbar-hide -mx-6 px-6"
-        style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-      >
-        {certs.map((cert, index) => (
-          <a
-            key={index}
-            href={cert.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="snap-center shrink-0 w-[280px] md:w-[320px] group/card p-6 rounded-2xl bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-100 dark:border-zinc-800 hover:border-yellow-400/50 transition-colors flex flex-col items-center text-center"
+    <>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {certs.map((cert) => (
+          <Card
+            key={cert.title}
+            role="button"
+            tabIndex={0}
+            onClick={() => setActive(cert)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                setActive(cert);
+              }
+            }}
+            className="h-full cursor-pointer text-left transition-shadow hover:ring-primary/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
           >
-            <div className="relative h-40 w-40 mb-6 group-hover/card:scale-110 transition-transform duration-300">
-              <Image
-                src={cert.image}
-                alt={cert.title}
-                fill
-                className="object-contain"
-              />
+            <div className="bg-muted px-4">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-background">
+                <Image
+                  src={cert.image}
+                  alt=""
+                  fill
+                  className="object-contain p-3"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 320px"
+                />
+              </div>
             </div>
-            <h3 className="font-semibold mb-2 group-hover/card:text-blue-600 dark:group-hover/card:text-blue-400 transition-colors line-clamp-2">
-              {cert.title}
-            </h3>
-            <p className="text-sm text-zinc-500">{cert.issuer}</p>
-          </a>
+            <CardHeader>
+              <Badge variant="secondary">{cert.issuer}</Badge>
+              <CardTitle className="line-clamp-2">{cert.title}</CardTitle>
+              {cert.validThrough ? (
+                <CardDescription>Valid through {cert.validThrough}</CardDescription>
+              ) : (
+                <CardDescription>Certificate</CardDescription>
+              )}
+            </CardHeader>
+            <CardFooter className="text-sm font-medium text-foreground">
+              <Award className="mr-2 size-4" />
+              View certificate
+            </CardFooter>
+          </Card>
         ))}
       </div>
-    </div>
+
+      <Dialog open={active !== null} onOpenChange={(open) => !open && setActive(null)}>
+        <DialogContent className="sm:max-w-3xl">
+          {active && (
+            <>
+              <DialogHeader>
+                <DialogTitle>{active.title}</DialogTitle>
+                <DialogDescription>
+                  {active.issuer}
+                  {active.validThrough ? ` · Valid through ${active.validThrough}` : ""}
+                  {active.credentialId ? ` · ${active.credentialId}` : ""}
+                </DialogDescription>
+              </DialogHeader>
+              <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-muted">
+                <Image
+                  src={active.image}
+                  alt={active.title}
+                  fill
+                  className="object-contain"
+                  sizes="(max-width: 768px) 100vw, 768px"
+                />
+              </div>
+              <DialogFooter>
+                {active.pdf && (
+                  <a
+                    href={active.pdf}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={buttonVariants()}
+                  >
+                    Open PDF
+                    <ExternalLink />
+                  </a>
+                )}
+                {active.link && (
+                  <a
+                    href={active.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={buttonVariants({ variant: active.pdf ? "outline" : "default" })}
+                  >
+                    {active.pdf ? "Verify" : "View credential"}
+                    <ExternalLink />
+                  </a>
+                )}
+              </DialogFooter>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
+    </>
   );
 }
