@@ -38,7 +38,7 @@ export default function RootLayout({
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var stored=localStorage.getItem("theme");var media=window.matchMedia("(prefers-color-scheme: dark)");var dark=stored?stored==="dark":media.matches;document.documentElement.classList.toggle("dark", dark);if(!stored){media.addEventListener("change",function(){if(!localStorage.getItem("theme"))document.documentElement.classList.toggle("dark", media.matches);});}}catch(e){}})();`,
+            __html: `(function(){try{var stored=localStorage.getItem("theme");var media=window.matchMedia("(prefers-color-scheme: dark)");var dark=stored?stored==="dark":media.matches;document.documentElement.classList.toggle("dark", dark);if(!stored){media.addEventListener("change",function(){if(!localStorage.getItem("theme"))document.documentElement.classList.toggle("dark", media.matches);});}}catch(e){}})();document.addEventListener("contextmenu",function(e){var t=e.target;if(t&&t.tagName==="IMG")e.preventDefault();});document.addEventListener("dragstart",function(e){var t=e.target;if(t&&t.tagName==="IMG")e.preventDefault();});`,
           }}
         />
       </head>
