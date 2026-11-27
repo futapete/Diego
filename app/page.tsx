@@ -106,7 +106,7 @@ export default function Home() {
           <p className="mt-4 max-w-lg text-zinc-500">
             Open to new work. Questions, project ideas, and hellos all land in the same inbox.
           </p>
-          <a href="mailto:diegleo09@gmail.com" className="mt-8 inline-flex text-sm font-medium tracking-[0.14em] uppercase hover:underline">
+          <a href="mailto:diegleo09@gmail.com" className="mt-8 inline-flex text-sm font-medium tracking-[0.14em] [font-variant-caps:small-caps] hover:underline">
             diegleo09@gmail.com ↗
           </a>
         </section>

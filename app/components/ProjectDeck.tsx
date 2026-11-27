@@ -20,21 +20,22 @@ export function ProjectDeck() {
   }
 
   return (
-    <div className="space-y-6">
-      <div className="relative mx-auto h-[540px] max-w-5xl overflow-hidden sm:h-[580px]">
+    <div className="space-y-4">
+      <div className="relative mx-auto w-[min(86%,420px)]">
         {projects.map((project, index) => {
           const delta = offsetOf(index, active, total);
           const visible = Math.abs(delta) <= 1;
+          const front = delta === 0;
           return (
             <article
               key={project.id}
-              className="absolute top-4 left-1/2 w-[min(86%,420px)] rounded-3xl border border-zinc-200 bg-background p-3 shadow-xl transition-all duration-500 dark:border-zinc-800"
+              className={`${front ? "relative" : "absolute top-0 left-0"} w-full rounded-3xl border border-zinc-200 bg-background p-3 shadow-xl transition-all duration-500 dark:border-zinc-800`}
               style={{
-                transform: `translateX(calc(-50% + ${delta * 46}%)) scale(${delta === 0 ? 1 : 0.92})`,
+                transform: front ? undefined : `translateX(${delta * 46}%) scale(0.92)`,
                 zIndex: 10 - Math.abs(delta),
-                opacity: visible ? (delta === 0 ? 1 : 0.45) : 0,
+                opacity: visible ? (front ? 1 : 0.45) : 0,
                 pointerEvents: visible ? "auto" : "none",
-                filter: delta === 0 ? "none" : "grayscale(0.35)",
+                filter: front ? "none" : "grayscale(0.35)",
               }}
             >
               <button
