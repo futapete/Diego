@@ -119,7 +119,7 @@ export function FeaturedDeck() {
             className="group block w-[86%] shrink-0 snap-start active:scale-[0.99] md:w-auto md:shrink md:active:scale-100"
           >
             <div className="overflow-hidden border border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900">
-              <img src={project.image} alt="" className={`w-full object-center transition duration-500 group-active:scale-[1.03] md:group-hover:scale-[1.02] ${project.category.toLowerCase().includes("desktop") ? "aspect-[16/10] object-contain" : "aspect-[2/1] object-cover"}`} />
+              <img src={project.image} alt="" className={`aspect-[2/1] w-full object-center transition duration-500 group-active:scale-[1.03] md:group-hover:scale-[1.02] ${project.category.toLowerCase().includes("desktop") ? "object-contain" : "object-cover"}`} />
             </div>
             <div className="mt-4 flex items-baseline justify-between gap-3">
               <h3 className="text-lg font-semibold tracking-tight">{project.title}</h3>
