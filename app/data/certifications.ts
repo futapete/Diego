@@ -73,24 +73,21 @@ export const certifications: Certification[] = [
   {
     title: "Introduction to Cybersecurity",
     issuer: "Cisco",
-    image:
-      "https://images.credly.com/images/af8c6b4e-fc31-47c4-8dcb-eb7a2065dc5b/linkedin_thumb_I2CS__1_.png",
+    image: "/certificates/cisco-cybersecurity.png",
     category: "networking",
     link: "https://www.credly.com/badges/5baf6c0d-4027-4c21-bd82-ca363a9fdb45",
   },
   {
     title: "CCNA: Switching, Routing, and Wireless Essentials",
     issuer: "Cisco",
-    image:
-      "https://images.credly.com/images/f4ccdba9-dd65-4349-baad-8f05df116443/linkedin_thumb_CCNASRWE__1_.png",
+    image: "/certificates/cisco-ccna-srwe.png",
     category: "networking",
     link: "https://www.credly.com/badges/2e8ee088-eb68-4368-ba57-042bb029f78c",
   },
   {
     title: "CCNA: Introduction to Networks",
     issuer: "Cisco",
-    image:
-      "https://images.credly.com/images/70d71df5-f3dc-4380-9b9d-f22513a70417/linkedin_thumb_CCNAITN__1_.png",
+    image: "/certificates/cisco-ccna-itn.png",
     category: "networking",
     link: "https://www.credly.com/badges/9a73ba46-1cc3-4e73-b270-e3406104dc5a/public_url",
   },

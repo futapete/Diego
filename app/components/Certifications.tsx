@@ -45,19 +45,19 @@ export function Certifications({ certs }: { certs: Certification[] }) {
             key={cert.title}
             type="button"
             onClick={() => setOpen(cert)}
-            className="w-[86%] shrink-0 snap-start border border-zinc-200 bg-background text-left active:scale-[0.99] md:w-auto md:shrink md:active:scale-100 dark:border-zinc-800"
+            className="flex h-full w-[86%] shrink-0 snap-start flex-col border border-zinc-200 bg-background text-left active:scale-[0.99] md:w-auto md:shrink md:active:scale-100 dark:border-zinc-800"
           >
             <div className="border-b border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900">
-              <img src={cert.image} alt="" className="aspect-[4/3] w-full object-contain p-3" />
+              <img src={cert.image} alt="" className="aspect-square w-full object-contain p-4" />
             </div>
-            <div className="p-4">
+            <div className="flex flex-1 flex-col p-4">
               <div className="flex items-baseline justify-between gap-3">
                 <p className="text-[11px] font-medium tracking-[0.14em] text-zinc-400 uppercase">{cert.issuer}</p>
                 <span className="font-[family-name:var(--font-pixel)] text-zinc-300">0{index + 1}</span>
               </div>
-              <h3 className="mt-2 text-lg font-semibold tracking-tight">{cert.title}</h3>
+              <h3 className="mt-2 line-clamp-3 min-h-[4.5rem] text-lg font-semibold tracking-tight">{cert.title}</h3>
               <p className="mt-2 text-sm text-zinc-500">{cert.validThrough ? `Valid through ${cert.validThrough}` : "Certificate"}</p>
-              <p className="mt-5 flex items-center justify-between text-[11px] font-medium tracking-[0.14em] uppercase">
+              <p className="mt-auto flex items-center justify-between pt-5 text-[11px] font-medium tracking-[0.14em] uppercase">
                 View certificate
                 <span aria-hidden="true">↗</span>
               </p>
@@ -97,8 +97,8 @@ export function Certifications({ certs }: { certs: Certification[] }) {
               {open.validThrough ? ` · Valid through ${open.validThrough}` : ""}
               {open.credentialId ? ` · ${open.credentialId}` : ""}
             </p>
-            <div className="mt-6 border border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900">
-              <img src={open.image} alt={open.title} className="max-h-[70vh] w-full object-contain" />
+            <div className="mt-6 flex justify-center border border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900">
+              <img src={open.image} alt={open.title} className="max-h-[70vh] w-auto max-w-full object-contain" />
             </div>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               {open.pdf && (
