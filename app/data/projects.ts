@@ -27,7 +27,7 @@ export const projects = [
   },
   {
     id: 4,
-    title: "DOUBLE-K Computer",
+    title: "Double K",
     description: "A storefront for Double K Computer Retail and Services, with catalog search, tiered pricing, and customer accounts. Still in testing.",
     category: "E-Commerce",
     status: "In testing",
@@ -42,7 +42,7 @@ export const projects = [
     tags: ["Laravel", "Inertia", "Tailwind CSS"],
     link: "https://doublek.kg3itw.com",
     github: null,
-    details: "Building the DOUBLE-K Computer storefront for product browsing, search, and account-based pricing. The catalog supports category and brand filters, product variants, reseller and VIP prices, and a cart flow. The public site is live for testing while product media and checkout are still being finished."
+    details: "Building the Double K storefront for product browsing, search, and account-based pricing. The catalog supports category and brand filters, product variants, reseller and VIP prices, and a cart flow. The public site is live for testing while product media and checkout are still being finished."
   },
   {
     id: 1,
