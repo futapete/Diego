@@ -18,6 +18,11 @@ const pixel = Pixelify_Sans({
   weight: ["400", "500", "600", "700"],
 });
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
   title: "Diego Leo Yodico",
   description: "Software Developer and Technical Consultant focused on ecommerce platforms, admin tools, desktop systems, and network infrastructure.",

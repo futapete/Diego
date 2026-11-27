@@ -171,7 +171,7 @@ html {
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply overflow-x-clip bg-background text-foreground;
   }
   html {
     @apply font-sans;
@@ -200,5 +200,50 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .role-caret {
     animation: none;
+  }
+}
+
+.stack-slider {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+  width: 100%;
+}
+
+.stack-track {
+  animation: stack-slide 48s linear infinite;
+  will-change: transform;
+}
+
+.stack-slider:hover .stack-track,
+.stack-slider:focus-within .stack-track {
+  animation-play-state: paused;
+}
+
+@keyframes stack-slide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack-track {
+    animation: none;
+    width: 100%;
+  }
+
+  .stack-track > div:first-child {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    padding-right: 0;
+  }
+
+  .stack-track > div:last-child {
+    display: none;
   }
 }
