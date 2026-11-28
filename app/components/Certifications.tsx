@@ -52,8 +52,8 @@ export function Certifications({ certs }: { certs: Certification[] }) {
             </div>
             <div className="flex flex-1 flex-col p-4">
               <div className="flex items-baseline justify-between gap-3">
-                <p className="text-[11px] font-medium tracking-[0.14em] text-zinc-400 uppercase">{cert.issuer}</p>
-                <span className="font-[family-name:var(--font-pixel)] text-zinc-300">0{index + 1}</span>
+                <p className="font-mono text-[11px] font-medium tracking-[0.14em] text-zinc-400 uppercase">{cert.issuer}</p>
+                <span className="font-mono text-zinc-300">0{index + 1}</span>
               </div>
               <h3 className="mt-2 line-clamp-3 min-h-[4.5rem] text-lg font-semibold tracking-tight">{cert.title}</h3>
               <p className="mt-2 text-sm text-zinc-500">{cert.validThrough ? `Valid through ${cert.validThrough}` : "Certificate"}</p>
@@ -67,7 +67,7 @@ export function Certifications({ certs }: { certs: Certification[] }) {
       </div>
 
       <div className="mt-4 flex items-center justify-between gap-4 md:hidden">
-        <p className="text-[11px] tracking-[0.16em] text-zinc-400 uppercase">Swipe</p>
+        <p className="font-mono text-[11px] tracking-[0.16em] text-zinc-400 uppercase">Swipe</p>
         <div className="flex items-center gap-2">
           {certs.map((cert, index) => (
             <button
@@ -86,13 +86,13 @@ export function Certifications({ certs }: { certs: Certification[] }) {
         <div className="fixed inset-0 z-50 overflow-y-auto bg-background">
           <div className="mx-auto flex min-h-full max-w-3xl flex-col px-4 py-5 sm:px-5">
             <div className="flex items-center justify-between gap-4">
-              <p className="text-[11px] font-medium tracking-[0.16em] text-zinc-400 uppercase">Certificate</p>
+              <p className="font-mono text-[11px] font-medium tracking-[0.16em] text-zinc-400 uppercase">Certificate</p>
               <button type="button" onClick={() => setOpen(null)} className="border border-zinc-300 px-3 py-2 text-sm dark:border-zinc-700">
                 Close
               </button>
             </div>
             <h2 className="mt-6 text-2xl font-semibold tracking-tight">{open.title}</h2>
-            <p className="mt-2 text-sm break-words text-zinc-500">
+            <p className="mt-2 font-mono text-sm break-words text-zinc-500">
               {open.issuer}
               {open.validThrough ? ` · Valid through ${open.validThrough}` : ""}
               {open.credentialId ? ` · ${open.credentialId}` : ""}

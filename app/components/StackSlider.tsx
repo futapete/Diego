@@ -28,13 +28,10 @@ export function StackSlider() {
     <div className="stack-slider flex w-full items-center justify-start overflow-hidden">
       <div className="stack-track flex w-max items-center">
         {[0, 1].map((copy) => (
-          <div key={copy} className="flex items-center gap-3 pr-3" aria-hidden={copy === 1}>
+          <div key={copy} className="flex items-center" aria-hidden={copy === 1}>
             {techStack.map((tech) => (
-              <div key={`${copy}-${tech.name}`} className="flex h-24 w-24 shrink-0 flex-col items-center justify-center gap-2 text-center">
-                <span className="flex h-8 w-8 items-center justify-center">
-                  <img src={tech.src} alt="" className={`h-8 w-8 object-contain ${tech.invert ? "dark:invert" : ""}`} />
-                </span>
-                <span className="px-1 text-[11px] leading-tight font-medium tracking-tight text-zinc-500">{tech.name}</span>
+              <div key={`${copy}-${tech.name}`} className="flex h-16 w-16 shrink-0 items-center justify-center">
+                <img src={tech.src} alt={copy === 0 ? tech.name : ""} className={`h-8 w-8 object-contain object-center ${tech.invert ? "dark:invert" : ""}`} />
               </div>
             ))}
           </div>

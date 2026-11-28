@@ -38,29 +38,29 @@ export function ProjectDeck() {
       <div
         ref={scroller}
         onScroll={sync}
-        className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-4 [-ms-overflow-style:none] [scrollbar-width:none] md:mx-0 md:grid md:snap-none md:grid-cols-2 md:gap-8 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden"
+        className="flex snap-x snap-mandatory overflow-x-auto scroll-smooth [-ms-overflow-style:none] [scrollbar-width:none] md:grid md:snap-none md:grid-cols-2 md:gap-8 md:overflow-visible [&::-webkit-scrollbar]:hidden"
       >
         {projects.map((project, index) => (
-          <article key={project.id} className="w-[86%] shrink-0 snap-start border border-zinc-200 bg-background active:scale-[0.99] md:w-auto md:shrink md:active:scale-100 dark:border-zinc-800">
+          <article key={project.id} className="w-full shrink-0 snap-start border border-zinc-200 bg-background md:w-auto md:shrink dark:border-zinc-800">
             <Link href={`/projects/${project.id}`} className="group block">
               <div className="overflow-hidden border-b border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900">
                 <img src={project.image} alt="" className={`aspect-[2/1] w-full object-center transition duration-500 group-hover:scale-[1.02] group-active:scale-[1.03] ${project.category.toLowerCase().includes("desktop") ? "object-contain" : "object-cover"}`} />
               </div>
               <div className="p-4 sm:p-5">
                 <div className="flex items-baseline justify-between gap-3">
-                  <p className="text-[11px] font-medium tracking-[0.14em] text-zinc-400 uppercase">{project.category}</p>
-                  <span className="font-[family-name:var(--font-pixel)] text-zinc-300">0{index + 1}</span>
+                  <p className="font-mono text-[11px] font-medium tracking-[0.14em] text-zinc-400 uppercase">{project.category}</p>
+                  <span className="font-mono text-zinc-300">0{index + 1}</span>
                 </div>
                 <h2 className="mt-2 text-xl font-semibold tracking-tight">{project.title}</h2>
                 <p className="mt-2 text-sm leading-relaxed text-zinc-500">{project.description}</p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {project.tags.slice(0, 3).map((tag) => (
-                    <span key={tag} className="border border-zinc-200 px-2 py-1 text-[10px] font-medium tracking-[0.12em] text-zinc-500 uppercase dark:border-zinc-700">
+                    <span key={tag} className="border border-zinc-200 px-2 py-1 font-mono text-[10px] font-medium tracking-[0.12em] text-zinc-500 uppercase dark:border-zinc-700">
                       {tag}
                     </span>
                   ))}
                   {project.status && (
-                    <span className="border border-zinc-200 px-2 py-1 text-[10px] font-medium tracking-[0.12em] text-zinc-500 uppercase dark:border-zinc-700">
+                    <span className="border border-zinc-200 px-2 py-1 font-mono text-[10px] font-medium tracking-[0.12em] text-zinc-500 uppercase dark:border-zinc-700">
                       {project.status}
                     </span>
                   )}
@@ -75,7 +75,7 @@ export function ProjectDeck() {
         ))}
       </div>
       <div className="mt-4 flex items-center justify-between gap-4 md:hidden">
-        <p className="text-[11px] tracking-[0.16em] text-zinc-400 uppercase">Swipe</p>
+        <p className="font-mono text-[11px] tracking-[0.16em] text-zinc-400 uppercase">Swipe</p>
         <div className="flex items-center gap-2">
           {projects.map((project, index) => (
             <button

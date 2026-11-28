@@ -59,7 +59,7 @@ function useSnapIndex() {
 function Dots({ count, active, onPick }: { count: number; active: number; onPick: (index: number) => void }) {
   return (
     <div className="mt-4 flex items-center justify-between gap-4 md:hidden">
-      <p className="text-[11px] tracking-[0.16em] text-zinc-400 uppercase">Swipe</p>
+      <p className="font-mono text-[11px] tracking-[0.16em] text-zinc-400 uppercase">Swipe</p>
       <div className="flex items-center gap-2">
         {Array.from({ length: count }, (_, index) => (
           <button
@@ -91,8 +91,8 @@ export function ServiceDeck() {
             key={service.title}
             className={`w-[84%] shrink-0 snap-start border border-zinc-200 bg-background p-5 active:scale-[0.99] dark:border-zinc-800 md:w-auto md:shrink md:border-0 md:p-6 md:active:scale-100 ${index === active ? "md:bg-background" : ""}`}
           >
-            <p className="font-[family-name:var(--font-pixel)] text-3xl text-zinc-300 md:text-[11px] md:tracking-[0.16em] md:text-zinc-400">0{index + 1}</p>
-            <h3 className="mt-3 font-[family-name:var(--font-pixel)] text-2xl md:text-xl">{service.title}</h3>
+            <p className="font-mono text-3xl text-zinc-300 md:text-[11px] md:tracking-[0.16em] md:text-zinc-400">0{index + 1}</p>
+            <h3 className="mt-3 text-2xl font-medium md:text-xl">{service.title}</h3>
             <p className="mt-3 text-sm leading-relaxed text-zinc-500">{service.text}</p>
           </article>
         ))}
@@ -123,9 +123,9 @@ export function FeaturedDeck() {
             </div>
             <div className="mt-4 flex items-baseline justify-between gap-3">
               <h3 className="text-lg font-semibold tracking-tight">{project.title}</h3>
-              <span className="text-[11px] tracking-[0.16em] text-zinc-400">0{index + 1}</span>
+              <span className="font-mono text-[11px] tracking-[0.16em] text-zinc-400">0{index + 1}</span>
             </div>
-            <p className="mt-1 text-[11px] font-medium tracking-[0.14em] text-zinc-400 uppercase">{project.category}</p>
+            <p className="mt-1 font-mono text-[11px] font-medium tracking-[0.14em] text-zinc-400 uppercase">{project.category}</p>
             <p className="mt-2 text-sm leading-relaxed text-zinc-500">{project.description}</p>
             <p className="mt-3 text-[11px] font-medium tracking-[0.14em] uppercase md:hidden">Open project ↗</p>
           </Link>
@@ -139,7 +139,7 @@ export function FeaturedDeck() {
 export function NextBeat() {
   return (
     <div>
-      <h2 className="max-w-3xl font-[family-name:var(--font-pixel)] text-3xl tracking-tight sm:text-4xl md:text-5xl">
+      <h2 className="max-w-3xl text-3xl font-medium tracking-tight sm:text-4xl md:text-5xl">
         Have a system to build or a network to sort out?
       </h2>
       <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-zinc-500">

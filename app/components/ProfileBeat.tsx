@@ -69,19 +69,19 @@ export function ProfileBeat() {
         <div
           ref={scroller}
           onScroll={sync}
-          className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex snap-x snap-mandatory overflow-x-auto scroll-smooth [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {beats.map((beat, index) => (
-            <article key={beat.kicker} className="w-[84%] shrink-0 snap-start border border-zinc-200 bg-background p-5 active:scale-[0.99] dark:border-zinc-800">
-              <p className="font-[family-name:var(--font-pixel)] text-3xl text-zinc-300">0{index + 1}</p>
-              <p className="mt-4 text-[11px] font-medium tracking-[0.16em] text-zinc-400 uppercase">{beat.kicker}</p>
+            <article key={beat.kicker} className="w-full shrink-0 snap-start border border-zinc-200 bg-background p-5 dark:border-zinc-800">
+              <p className="font-mono text-3xl text-zinc-300">0{index + 1}</p>
+              <p className="mt-4 font-mono text-[11px] font-medium tracking-[0.16em] text-zinc-400 uppercase">{beat.kicker}</p>
               <h3 className="mt-2 text-lg font-semibold tracking-tight">{beat.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-zinc-500">{beat.text}</p>
             </article>
           ))}
         </div>
         <div className="mt-4 flex items-center justify-between gap-4">
-          <p className="text-[11px] tracking-[0.16em] text-zinc-400 uppercase">Swipe</p>
+          <p className="font-mono text-[11px] tracking-[0.16em] text-zinc-400 uppercase">Swipe</p>
           <div className="flex items-center gap-2">
             {beats.map((beat, index) => (
               <button

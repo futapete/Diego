@@ -5,8 +5,8 @@ import Link from "next/link";
 import { Navigation } from "./components/Navigation";
 import { Footer } from "./components/Footer";
 import { Portrait } from "./components/OwlIllustration";
-import { StackSlider, techCount } from "./components/StackSlider";
-import { FeaturedDeck, NextBeat, ServiceDeck } from "./components/HomeBeats";
+import { StackSlider } from "./components/StackSlider";
+import { NextBeat, ServiceDeck } from "./components/HomeBeats";
 
 export default function Home() {
   return (
@@ -14,8 +14,8 @@ export default function Home() {
       <Navigation />
 
       <main className="mx-auto max-w-6xl px-4 pt-16 pb-16 sm:px-5">
-        <section id="top" className="relative py-10 md:py-14">
-          <div className="relative grid items-center gap-10 md:grid-cols-[1fr_320px] md:gap-14">
+        <section id="top" className="relative pt-10 pb-8 md:pt-14 md:pb-10">
+          <div className="relative grid items-end gap-8 md:grid-cols-[minmax(0,1fr)_280px] md:gap-10">
             <div className="space-y-6">
               <div>
                 <h1 className="font-[family-name:var(--font-pixel)] text-5xl leading-none font-medium tracking-tight md:text-7xl">
@@ -26,14 +26,14 @@ export default function Home() {
               <p className="max-w-xl text-[15px] leading-relaxed text-zinc-500">
                 Building practical digital solutions through software development, system integration, and technology.
               </p>
-              <div className="flex flex-col gap-3 sm:flex-row">
-                <Link href="/portfolio" className="group flex items-center justify-between gap-8 bg-foreground px-5 py-4 text-sm font-medium text-background active:translate-y-0.5">
-                  View Portfolio
-                  <span className="transition-transform group-hover:translate-x-0.5" aria-hidden="true">↗</span>
+              <div className="grid w-full max-w-xl grid-cols-2 items-stretch gap-3">
+                <Link href="/portfolio" className="group flex h-12 items-center justify-between gap-2 border border-foreground bg-foreground px-3 text-xs font-medium whitespace-nowrap text-background active:translate-y-0.5 sm:h-[52px] sm:px-5 sm:text-sm">
+                  <span>View Portfolio</span>
+                  <span className="shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true">↗</span>
                 </Link>
-                <Link href="/contact" className="group flex items-center justify-between gap-8 border border-zinc-300 px-5 py-4 text-sm font-medium active:translate-y-0.5 dark:border-zinc-700">
-                  Contact Me
-                  <span className="transition-transform group-hover:translate-x-0.5" aria-hidden="true">↗</span>
+                <Link href="/contact" className="group flex h-12 items-center justify-between gap-2 border border-zinc-300 px-3 text-xs font-medium whitespace-nowrap active:translate-y-0.5 sm:h-[52px] sm:px-5 sm:text-sm dark:border-zinc-700">
+                  <span>Contact Me</span>
+                  <span className="shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true">↗</span>
                 </Link>
               </div>
             </div>
@@ -41,10 +41,14 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="intro" className="scroll-mt-20 border-t border-zinc-200 py-16 dark:border-zinc-800">
-          <SectionHeading index="01" title="intro" href="/about" action="About me ↗" />
+        <div className="border-y border-zinc-200 dark:border-zinc-800">
+          <StackSlider />
+        </div>
+
+        <section id="intro" className="scroll-mt-20 py-16">
+          <SectionHeading title="Intro" href="/about" action="About me ↗" />
           <div className="grid gap-6 md:grid-cols-[180px_1fr] md:gap-12">
-            <p className="text-[11px] font-medium tracking-[0.16em] text-zinc-400 uppercase">Quick introduction</p>
+            <p className="font-mono text-[11px] font-medium tracking-[0.16em] text-zinc-400 uppercase">Quick introduction</p>
             <div className="max-w-3xl space-y-4 text-[15px] leading-relaxed text-zinc-500">
               <p>
                 I build software solutions that help businesses streamline operations, manage resources, and improve everyday workflows. My experience includes developing custom eCommerce platforms, business management systems, and applications across web, desktop, and mobile environments.
@@ -57,22 +61,12 @@ export default function Home() {
         </section>
 
         <section id="services" className="scroll-mt-20 border-t border-zinc-200 py-16 dark:border-zinc-800">
-          <SectionHeading index="02" title="what I do" href="/about#experience" action="Experience ↗" />
+          <SectionHeading title="What I do" href="/about#experience" action="Experience ↗" />
           <ServiceDeck />
         </section>
 
-        <section id="projects" className="scroll-mt-20 border-t border-zinc-200 py-16 dark:border-zinc-800">
-          <SectionHeading index="03" title="featured" href="/portfolio" action="Full portfolio ↗" />
-          <FeaturedDeck />
-        </section>
-
-        <section id="stack" className="scroll-mt-20 border-t border-zinc-200 py-16 dark:border-zinc-800">
-          <SectionHeading index="04" title="stack" href="/about#skills" action={`${techCount} tools`} />
-          <StackSlider />
-        </section>
-
         <section id="cta" className="scroll-mt-20 border-t border-zinc-200 py-16 dark:border-zinc-800">
-          <SectionHeading index="05" title="next" href="/contact" action="Contact me ↗" />
+          <SectionHeading title="Next" href="/contact" action="Contact me ↗" />
           <NextBeat />
         </section>
       </main>
@@ -126,11 +120,11 @@ function RoleTypewriter() {
 
   return (
     <div className="mt-3 max-w-xl" aria-label="Software Developer and Technical Consultant">
-      <p className="min-h-[1.2em] font-[family-name:var(--font-pixel)] text-xl leading-tight sm:text-2xl md:text-3xl">
+      <p className="min-h-[1.2em] text-xl leading-tight font-medium sm:text-2xl md:text-3xl">
         {primary}
         {caretOnPrimary && <span className="role-caret">|</span>}
       </p>
-      <p className="min-h-[1.2em] font-[family-name:var(--font-pixel)] text-base leading-tight text-zinc-500 sm:text-lg md:text-xl">
+      <p className="min-h-[1.2em] text-base leading-tight font-medium text-zinc-500 sm:text-lg md:text-xl">
         {secondary}
         {!caretOnPrimary && <span className="role-caret">|</span>}
       </p>
@@ -138,15 +132,13 @@ function RoleTypewriter() {
   );
 }
 
-function SectionHeading({ index, title, href, action, className = "" }: { index: string; title: string; href: string; action: string; className?: string }) {
+function SectionHeading({ title, href, action, className = "" }: { title: string; href: string; action: string; className?: string }) {
   return (
     <div className={`flex flex-wrap items-end justify-between gap-x-4 gap-y-2 border-b border-zinc-200 pb-3 sm:pb-4 dark:border-zinc-800 ${className || "mb-6 sm:mb-8"}`}>
-      <h2 className="font-[family-name:var(--font-pixel)] text-xl tracking-tight text-zinc-500 sm:text-2xl md:text-3xl">
-        <span className="text-zinc-400">{index}</span>
-        <span className="mx-2">—</span>
-        <span className="text-foreground">{title}</span>
+      <h2 className="text-xl font-medium tracking-tight text-foreground sm:text-2xl md:text-3xl">
+        {title}
       </h2>
-      <a href={href} className="text-[10px] font-medium tracking-[0.12em] text-zinc-400 uppercase hover:text-foreground sm:text-[11px] sm:tracking-[0.16em]">
+      <a href={href} className="font-mono text-[10px] font-medium tracking-[0.12em] text-zinc-400 uppercase hover:text-foreground sm:text-[11px] sm:tracking-[0.16em]">
         {action}
       </a>
     </div>

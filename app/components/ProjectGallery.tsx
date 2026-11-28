@@ -50,7 +50,7 @@ function ShotRow({ shots, title, kind }: { shots: string[]; title: string; kind:
         ))}
       </div>
       <div className="mt-3 flex items-center justify-between md:hidden">
-        <p className="text-[11px] tracking-[0.16em] text-zinc-400 uppercase">Swipe</p>
+        <p className="font-mono text-[11px] tracking-[0.16em] text-zinc-400 uppercase">Swipe</p>
         <div className="flex max-w-[70%] flex-wrap justify-end gap-2">
           {shots.map((shot, index) => (
             <button
@@ -76,13 +76,13 @@ export function ProjectGallery({ shots, title, surface = "web" }: { shots: strin
     <div className="space-y-10">
       {screens.length > 0 && (
         <div>
-          <h2 className="mb-4 font-[family-name:var(--font-pixel)] text-2xl">{surface === "desktop" ? "Desktop" : "Web"}</h2>
+          <h2 className="mb-4 text-2xl font-medium">{surface === "desktop" ? "Desktop" : "Web"}</h2>
           <ShotRow shots={screens} title={title} kind={surface === "desktop" ? "desktop" : "web"} />
         </div>
       )}
       {mobile.length > 0 && (
         <div>
-          <h2 className="mb-4 font-[family-name:var(--font-pixel)] text-2xl">Mobile</h2>
+          <h2 className="mb-4 text-2xl font-medium">Mobile</h2>
           <ShotRow shots={mobile} title={title} kind="mobile" />
         </div>
       )}

@@ -80,8 +80,8 @@ export default function ContactPage() {
     <div className="min-h-screen bg-background text-foreground">
       <Navigation />
       <main className="mx-auto max-w-6xl px-4 pt-20 pb-16 sm:px-5">
-        <p className="text-[11px] font-medium tracking-[0.16em] text-zinc-400 uppercase">Contact Me</p>
-        <h1 className="mt-3 max-w-3xl font-[family-name:var(--font-pixel)] text-3xl tracking-tight sm:text-5xl md:text-6xl">
+        <p className="font-mono text-[11px] font-medium tracking-[0.16em] text-zinc-400 uppercase">Contact Me</p>
+        <h1 className="mt-3 max-w-3xl text-3xl font-medium tracking-tight sm:text-5xl md:text-6xl">
           Let&apos;s build.
         </h1>
         <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-zinc-500">
@@ -90,8 +90,8 @@ export default function ContactPage() {
 
         <div className="mt-12 grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
           <form onSubmit={onSubmit} className="border border-zinc-200 p-5 sm:p-8 dark:border-zinc-800">
-            <p className="font-[family-name:var(--font-pixel)] text-3xl text-zinc-300">01</p>
-            <h2 className="mt-3 font-[family-name:var(--font-pixel)] text-2xl">Send a note</h2>
+            <p className="font-mono text-3xl text-zinc-300">01</p>
+            <h2 className="mt-3 text-2xl font-medium">Send a note</h2>
             <div className="mt-8 space-y-5">
               <label className="block text-sm">
                 <span className="text-[11px] font-medium tracking-[0.16em] text-zinc-400 uppercase">Name</span>
@@ -115,8 +115,8 @@ export default function ContactPage() {
           </form>
 
           <section>
-            <p className="font-[family-name:var(--font-pixel)] text-3xl text-zinc-300">02</p>
-            <h2 className="mt-3 font-[family-name:var(--font-pixel)] text-2xl">Reach me directly</h2>
+            <p className="font-mono text-3xl text-zinc-300">02</p>
+            <h2 className="mt-3 text-2xl font-medium">Reach me directly</h2>
             <div className="dot-field mt-8 grid grid-cols-2 gap-3">
               {channels.map((channel, index) => (
                 <a
@@ -128,7 +128,7 @@ export default function ContactPage() {
                 >
                   <span className="flex items-start justify-between">
                     <img src={channel.src} alt="" className={`h-7 w-7 ${channel.invert ? "dark:invert" : ""}`} />
-                    <span className="text-[11px] tracking-[0.16em] text-zinc-400">0{index + 1}</span>
+                    <span className="font-mono text-[11px] tracking-[0.16em] text-zinc-400">0{index + 1}</span>
                   </span>
                   <span>
                     <span className="block font-medium">{channel.label}</span>

@@ -68,22 +68,22 @@ export function SkillBoard() {
       <div
         ref={scroller}
         onScroll={sync}
-        className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex snap-x snap-mandatory overflow-x-auto scroll-smooth [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {skillGroups.map((item, index) => (
-          <article key={item.title} className="w-[84%] shrink-0 snap-start border border-zinc-200 bg-background p-5 active:scale-[0.99] dark:border-zinc-800">
-            <p className="font-[family-name:var(--font-pixel)] text-3xl text-zinc-300">0{index + 1}</p>
+          <article key={item.title} className="w-full shrink-0 snap-start border border-zinc-200 bg-background p-5 dark:border-zinc-800">
+            <p className="font-mono text-3xl text-zinc-300">0{index + 1}</p>
             <h3 className="mt-4 text-lg font-semibold tracking-tight">{item.title}</h3>
             <ul className="mt-4 space-y-2">
               {item.items.map((skill) => (
-                <li key={skill} className="border border-zinc-200 px-3 py-2.5 text-sm dark:border-zinc-800">{skill}</li>
+                <li key={skill} className="border border-zinc-200 px-3 py-2.5 font-mono text-sm dark:border-zinc-800">{skill}</li>
               ))}
             </ul>
           </article>
         ))}
       </div>
       <div className="mt-4 flex items-center justify-between gap-4">
-        <p className="text-[11px] tracking-[0.16em] text-zinc-400 uppercase">Swipe</p>
+        <p className="font-mono text-[11px] tracking-[0.16em] text-zinc-400 uppercase">Swipe</p>
         <div className="flex items-center gap-2">
           {skillGroups.map((item, index) => (
             <button
@@ -116,7 +116,7 @@ export function SkillBoard() {
               onKeyDown={(event) => move(event, index)}
               className={`flex items-baseline gap-3 border-b border-zinc-200 px-4 py-3 text-left text-sm last:border-b-0 dark:border-zinc-800 ${selected ? "bg-foreground text-background" : "hover:bg-zinc-100 dark:hover:bg-zinc-900"}`}
             >
-              <span className={`text-[11px] tracking-[0.16em] ${selected ? "text-background/60" : "text-zinc-400"}`}>0{index + 1}</span>
+              <span className={`font-mono text-[11px] tracking-[0.16em] ${selected ? "text-background/60" : "text-zinc-400"}`}>0{index + 1}</span>
               <span className="font-medium">{item.title}</span>
             </button>
           );
@@ -124,11 +124,11 @@ export function SkillBoard() {
       </div>
 
       <div id="skill-panel" role="tabpanel" aria-labelledby={`skill-tab-${active}`} className="min-w-0 border border-zinc-200 p-5 sm:p-8 dark:border-zinc-800">
-        <p className="text-[11px] tracking-[0.16em] text-zinc-400 uppercase">0{active + 1} / 0{skillGroups.length}</p>
-        <h3 className="mt-3 font-[family-name:var(--font-pixel)] text-2xl sm:text-3xl">{group.title}</h3>
+        <p className="font-mono text-[11px] tracking-[0.16em] text-zinc-400 uppercase">0{active + 1} / 0{skillGroups.length}</p>
+        <h3 className="mt-3 text-2xl font-medium sm:text-3xl">{group.title}</h3>
         <ul className="mt-6 grid gap-2 sm:grid-cols-2">
           {group.items.map((item) => (
-            <li key={item} className="border border-zinc-200 px-3 py-3 text-sm dark:border-zinc-800">
+            <li key={item} className="border border-zinc-200 px-3 py-3 font-mono text-sm dark:border-zinc-800">
               {item}
             </li>
           ))}

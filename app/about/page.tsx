@@ -15,26 +15,26 @@ export default function AboutPage() {
     <div className="min-h-screen bg-background text-foreground">
       <Navigation />
       <main className="mx-auto max-w-6xl px-4 pt-20 pb-16 sm:px-5">
-        <p className="text-[11px] font-medium tracking-[0.16em] text-zinc-400 uppercase">About Me</p>
-        <h1 className="mt-3 max-w-3xl font-[family-name:var(--font-pixel)] text-3xl tracking-tight sm:text-4xl md:text-6xl">Background, skills, and training.</h1>
+        <p className="font-mono text-[11px] font-medium tracking-[0.16em] text-zinc-400 uppercase">About Me</p>
+        <h1 className="mt-3 max-w-3xl text-3xl font-medium tracking-tight sm:text-4xl md:text-6xl">Background, skills, and training.</h1>
 
         <section id="profile" className="scroll-mt-24 border-t border-zinc-200 py-12 dark:border-zinc-800">
-          <h2 className="font-[family-name:var(--font-pixel)] text-2xl">Professional Profile</h2>
+          <h2 className="text-2xl font-medium">Professional Profile</h2>
           <ProfileBeat />
         </section>
 
         <section id="skills" className="scroll-mt-24 border-t border-zinc-200 py-12 dark:border-zinc-800">
-          <h2 className="font-[family-name:var(--font-pixel)] text-2xl">Technical Skills</h2>
+          <h2 className="text-2xl font-medium">Technical Skills</h2>
           <SkillBoard />
         </section>
 
         <section id="experience" className="scroll-mt-24 border-t border-zinc-200 py-12 dark:border-zinc-800">
-          <h2 className="font-[family-name:var(--font-pixel)] text-2xl">Work Experience</h2>
+          <h2 className="text-2xl font-medium">Work Experience</h2>
           <div className="mt-8 max-w-3xl divide-y divide-zinc-200 dark:divide-zinc-800">
             <article className="pb-8">
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                 <h3 className="font-semibold">Web Developer</h3>
-                <p className="text-[11px] tracking-[0.14em] text-zinc-400 uppercase">2025</p>
+                <p className="font-mono text-[11px] tracking-[0.14em] text-zinc-400 uppercase">2025</p>
               </div>
               <p className="mt-1 text-sm text-zinc-500">Double K Computer Retail and Services</p>
               <p className="mt-3 text-sm leading-relaxed text-zinc-500">
@@ -52,7 +52,7 @@ export default function AboutPage() {
         </section>
 
         <section id="education" className="scroll-mt-24 border-t border-zinc-200 py-12 dark:border-zinc-800">
-          <h2 className="font-[family-name:var(--font-pixel)] text-2xl">Education</h2>
+          <h2 className="text-2xl font-medium">Education</h2>
           <div className="mt-8 max-w-3xl">
             <h3 className="font-semibold">Bachelor of Science in Computer Science</h3>
             <p className="mt-1 text-sm text-zinc-500">AMA Computer College</p>
@@ -63,7 +63,7 @@ export default function AboutPage() {
         </section>
 
         <section className="border-t border-zinc-200 py-12 dark:border-zinc-800">
-          <h2 className="font-[family-name:var(--font-pixel)] text-2xl">Certifications & Training</h2>
+          <h2 className="text-2xl font-medium">Certifications & Training</h2>
           <p className="mt-4 max-w-3xl text-sm leading-relaxed text-zinc-500">
             Credentials are grouped on a separate page by programming, networking, and security and surveillance.
           </p>

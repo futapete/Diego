@@ -55,7 +55,7 @@ export function Navigation() {
             <img src="/logo-on-light.png" alt="" className="h-8 w-auto dark:hidden" />
             <img src="/logo-on-dark.png" alt="" className="hidden h-8 w-auto dark:block" />
           </Link>
-          <div className="hidden min-w-0 flex-1 items-center justify-end gap-5 self-stretch text-[13px] whitespace-nowrap text-zinc-500 sm:flex dark:text-zinc-400">
+          <div className="hidden min-w-0 flex-1 items-center justify-end gap-5 self-stretch font-sans text-[13px] whitespace-nowrap text-zinc-500 sm:flex dark:text-zinc-400">
             {links.map((link) =>
               link.id === "about" ? (
                 <div key={link.href} className="group relative self-stretch">
@@ -111,7 +111,7 @@ export function Navigation() {
           </div>
         </div>
         {open && (
-          <div id="mobile-nav" className="flex flex-col gap-1 border-t border-zinc-200 py-2 sm:hidden dark:border-zinc-800">
+          <div id="mobile-nav" className="flex flex-col gap-1 border-t border-zinc-200 py-2 font-sans sm:hidden dark:border-zinc-800">
             {links.map((link) => (
               <div key={link.href}>
                 <Link
