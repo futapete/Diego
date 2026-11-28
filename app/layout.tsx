@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans, JetBrains_Mono, Pixelify_Sans } from "next/font/google";
+import { Barlow, IBM_Plex_Sans, JetBrains_Mono, Pixelify_Sans } from "next/font/google";
 import "./globals.css";
 
 const plex = IBM_Plex_Sans({
@@ -18,6 +18,12 @@ const pixel = Pixelify_Sans({
   variable: "--font-pixel",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+});
+
+const display = Barlow({
+  variable: "--font-display",
+  subsets: ["latin"],
+  weight: ["500", "600"],
 });
 
 export const viewport = {
@@ -45,7 +51,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${plex.variable} ${jetbrains.variable} ${pixel.variable} font-sans antialiased`}
+        className={`${plex.variable} ${jetbrains.variable} ${pixel.variable} ${display.variable} font-sans antialiased`}
       >
         {children}
       </body>

@@ -18,8 +18,8 @@ export default function Home() {
           <div className="relative grid items-end gap-8 md:grid-cols-[minmax(0,1fr)_280px] md:gap-10">
             <div className="space-y-6">
               <div>
-                <h1 className="font-[family-name:var(--font-pixel)] text-5xl leading-none font-medium tracking-tight md:text-7xl">
-                  Diego
+                <h1 className="font-[family-name:var(--font-display)] text-5xl leading-[0.95] font-medium tracking-tight sm:text-6xl md:text-7xl">
+                  Diego Yodico
                 </h1>
                 <RoleTypewriter />
               </div>
@@ -75,60 +75,53 @@ export default function Home() {
   );
 }
 
-const primaryRole = "Software Developer";
-const secondaryRole = "Technical Consultant";
+const roleText = "Software Developer\nTechnical Consultant";
 
 function RoleTypewriter() {
-  const [primary, setPrimary] = useState("");
-  const [secondary, setSecondary] = useState("");
-  const [phase, setPhase] = useState<"type-primary" | "type-secondary" | "delete-secondary" | "delete-primary">("type-primary");
+  const [text, setText] = useState("");
+  const [phase, setPhase] = useState<"type" | "hold" | "delete">("type");
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setPrimary(primaryRole);
-      setSecondary(secondaryRole);
+      setText(roleText);
       return;
     }
 
-    const holding =
-      (phase === "type-primary" && primary === primaryRole) ||
-      (phase === "type-secondary" && secondary === secondaryRole);
-    const deleting = phase === "delete-secondary" || phase === "delete-primary";
-    const delay = holding ? (phase === "type-secondary" ? 1400 : 350) : deleting ? 36 : 78;
+    let delay = 72;
+    if (phase === "hold") delay = 1600;
+    else if (phase === "delete") delay = 32;
+    else if (text === "Software Developer") delay = 420;
+    else if (text === "Software Developer\n") delay = 160;
 
     const timer = window.setTimeout(() => {
-      if (phase === "type-primary") {
-        if (primary === primaryRole) setPhase("type-secondary");
-        else setPrimary(primaryRole.slice(0, primary.length + 1));
-      } else if (phase === "type-secondary") {
-        if (secondary === secondaryRole) setPhase("delete-secondary");
-        else setSecondary(secondaryRole.slice(0, secondary.length + 1));
-      } else if (phase === "delete-secondary") {
-        if (secondary.length === 0) setPhase("delete-primary");
-        else setSecondary(secondary.slice(0, -1));
-      } else if (primary.length === 0) {
-        setPhase("type-primary");
+      if (phase === "type") {
+        if (text === roleText) setPhase("hold");
+        else setText(roleText.slice(0, text.length + 1));
+      } else if (phase === "hold") {
+        setPhase("delete");
+      } else if (text.length === 0) {
+        setPhase("type");
       } else {
-        setPrimary(primary.slice(0, -1));
+        setText(text.slice(0, -1));
       }
     }, delay);
 
     return () => window.clearTimeout(timer);
-  }, [primary, secondary, phase]);
+  }, [text, phase]);
 
-  const caretOnPrimary = phase === "type-primary" || phase === "delete-primary";
+  const lines = text.split("\n");
 
   return (
-    <div className="mt-3 max-w-xl" aria-label="Software Developer and Technical Consultant">
-      <p className="min-h-[1.2em] text-xl leading-tight font-medium sm:text-2xl md:text-3xl">
-        {primary}
-        {caretOnPrimary && <span className="role-caret">|</span>}
-      </p>
-      <p className="min-h-[1.2em] text-base leading-tight font-medium text-zinc-500 sm:text-lg md:text-xl">
-        {secondary}
-        {!caretOnPrimary && <span className="role-caret">|</span>}
-      </p>
-    </div>
+    <p className="mt-3 max-w-xl text-xl leading-tight font-medium sm:text-2xl md:text-3xl" aria-label="Software Developer and Technical Consultant">
+      <span className="block min-h-[1.2em]">
+        {lines[0]}
+        {lines.length === 1 && <span className="role-caret">|</span>}
+      </span>
+      <span className="block min-h-[1.2em] text-base sm:text-lg md:text-xl">
+        {lines[1] ?? ""}
+        {lines.length > 1 && <span className="role-caret">|</span>}
+      </span>
+    </p>
   );
 }
 

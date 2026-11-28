@@ -13,7 +13,7 @@ const links = [
 ];
 
 const aboutLinks = [
-  { href: "/about#profile", label: "Professional Profile" },
+  { href: "/about#profile", label: "Profile" },
   { href: "/about#skills", label: "Technical Skills" },
   { href: "/about#experience", label: "Work Experience" },
   { href: "/about#education", label: "Education" },
