@@ -57,6 +57,18 @@ function recentDates(count: number) {
   })
 }
 
+export async function getProjectViews(paths: string[]) {
+  const counts = await Promise.all(
+    paths.map(async (path) => {
+      const count = await query<CountResponse>("count", {
+        filter: `requestPath eq '${path}'`,
+      })
+      return [path, count?.data?.pageviews ?? null] as const
+    }),
+  )
+  return Object.fromEntries(counts) as Record<string, number | null>
+}
+
 export async function getVisitStats(): Promise<VisitStats | null> {
   const dates = recentDates(7)
   const [count, aggregate] = await Promise.all([

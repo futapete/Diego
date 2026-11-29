@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { projects } from "../data/projects";
+import { ViewCounter } from "./ViewCounter";
 
-export function ProjectDeck() {
+export function ProjectDeck({ views }: { views: Record<string, number | null> }) {
   return (
     <div className="grid gap-6 md:grid-cols-2 md:gap-8">
       {projects.map((project, index) => (
@@ -29,10 +30,13 @@ export function ProjectDeck() {
                   </span>
                 )}
               </div>
-              <p className="mt-5 flex items-center justify-between text-[11px] font-medium tracking-[0.14em] uppercase">
-                Open project
-                <span className="transition-transform group-hover:translate-x-0.5" aria-hidden="true">↗</span>
-              </p>
+              <div className="mt-5 flex items-center justify-between gap-3">
+                <p className="flex items-center gap-2 text-[11px] font-medium tracking-[0.14em] uppercase">
+                  Open project
+                  <span className="transition-transform group-hover:translate-x-0.5" aria-hidden="true">↗</span>
+                </p>
+                <ViewCounter count={views[`/projects/${project.id}`] ?? null} />
+              </div>
             </div>
           </Link>
         </article>

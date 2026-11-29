@@ -3,13 +3,17 @@ import { Breadcrumb } from "../components/Breadcrumb";
 import { Navigation } from "../components/Navigation";
 import { Footer } from "../components/Footer";
 import { ProjectDeck } from "../components/ProjectDeck";
+import { projects } from "../data/projects";
+import { getProjectViews } from "../lib/web-analytics";
 
 export const metadata: Metadata = {
   title: "Portfolio — Diego Leo Yodico",
   description: "Projects, applications, systems, and technical implementations.",
 };
 
-export default function PortfolioPage() {
+export default async function PortfolioPage() {
+  const views = await getProjectViews(projects.map((project) => `/projects/${project.id}`));
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navigation />
@@ -20,7 +24,7 @@ export default function PortfolioPage() {
           Ecommerce storefronts, a web and mobile task app, and a desktop business suite. Open a project for the gallery, the problem it solves, and a code snippet.
         </p>
         <div className="mt-12">
-          <ProjectDeck />
+          <ProjectDeck views={views} />
         </div>
       </main>
       <Footer />

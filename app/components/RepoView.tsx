@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { CodeBlock } from "./CodeBlock";
+import { ViewCounter } from "./ViewCounter";
 import { FlowChart } from "./FlowChart";
 import { ProjectGallery } from "./ProjectGallery";
 import { projects } from "../data/projects";
@@ -21,7 +22,7 @@ const languageColor: Record<string, string> = {
   HTML: "#e34c26",
 };
 
-export function RepoView({ project }: { project: Project }) {
+export function RepoView({ project, views }: { project: Project; views: number | null }) {
   const [tab, setTab] = useState<"code" | "screens">("code");
   const surface = project.category.toLowerCase().includes("desktop") ? "desktop" : "web";
 
@@ -31,6 +32,9 @@ export function RepoView({ project }: { project: Project }) {
         <h1 className="text-xl font-semibold tracking-tight">{project.title}</h1>
         <span className="rounded-full border border-zinc-300 px-2 py-0.5 text-xs font-medium text-zinc-500 dark:border-zinc-700">
           {project.status ?? "Public"}
+        </span>
+        <span className="sm:ml-auto">
+          <ViewCounter count={views} />
         </span>
       </div>
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-zinc-500">{project.description}</p>
