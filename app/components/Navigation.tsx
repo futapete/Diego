@@ -61,11 +61,10 @@ export function Navigation() {
                 <div key={link.href} className="group relative self-stretch">
                   <Link
                     href={link.href}
-                    className={`inline-flex h-full items-center gap-0.5 hover:text-foreground ${isActive(pathname, link.href) ? "text-foreground underline underline-offset-4" : ""}`}
+                    className={`inline-flex h-full items-center hover:text-foreground ${isActive(pathname, link.href) ? "text-foreground underline underline-offset-4" : ""}`}
                     aria-haspopup="true"
                   >
                     {link.label}
-                    <span aria-hidden="true">↗</span>
                   </Link>
                   <div className="invisible absolute top-full left-0 z-20 w-64 pt-2 opacity-0 transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
                     <div className="rounded-xl border border-zinc-200 bg-background p-2 shadow-lg dark:border-zinc-800">
@@ -81,10 +80,9 @@ export function Navigation() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`inline-flex items-center gap-0.5 hover:text-foreground ${isActive(pathname, link.href) ? "text-foreground underline underline-offset-4" : ""}`}
+                  className={`inline-flex items-center hover:text-foreground ${isActive(pathname, link.href) ? "text-foreground underline underline-offset-4" : ""}`}
                 >
                   {link.label}
-                  <span aria-hidden="true">↗</span>
                 </Link>
               )
             )}
