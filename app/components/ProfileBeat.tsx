@@ -1,100 +1,69 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState, type KeyboardEvent } from "react";
 
-const beats = [
-  {
-    kicker: "Role",
-    title: "Software Developer and Technical Consultant",
-    text: "Transforms business requirements into practical software solutions.",
-  },
-  {
-    kicker: "Build",
-    title: "Systems for daily operations",
-    text: "Custom ecommerce systems, business applications, and management tools designed to improve workflows and operational efficiency.",
-  },
-  {
-    kicker: "Scope",
-    title: "From interface to infrastructure",
-    text: "Full-stack development, system integration, database management, and IT infrastructure.",
-  },
-  {
-    kicker: "Networks",
-    title: "Hands-on network work",
-    text: "Practical experience with Cisco, TP-Link Omada, Dahua, and VSOL.",
-  },
-];
+import { profileBeats as beats } from "../data/cv";
 
 export function ProfileBeat() {
-  const scroller = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
 
-  function sync() {
-    const el = scroller.current;
-    if (!el) return;
-    const origin = el.getBoundingClientRect().left;
-    let nearest = 0;
-    let best = Number.POSITIVE_INFINITY;
-    [...el.children].forEach((card, index) => {
-      const distance = Math.abs(card.getBoundingClientRect().left - origin);
-      if (distance < best) {
-        best = distance;
-        nearest = index;
-      }
-    });
-    setActive(nearest);
-  }
-
-  function go(index: number) {
-    const el = scroller.current;
-    const card = el?.children[index] as HTMLElement | undefined;
-    if (!el || !card) return;
-    const left = card.getBoundingClientRect().left - el.getBoundingClientRect().left + el.scrollLeft;
-    el.scrollTo({ left, behavior: "smooth" });
-    setActive(index);
+  function move(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    const next =
+      event.key === "ArrowDown" || event.key === "ArrowRight"
+        ? (index + 1) % beats.length
+        : event.key === "ArrowUp" || event.key === "ArrowLeft"
+          ? (index - 1 + beats.length) % beats.length
+          : event.key === "Home"
+            ? 0
+            : event.key === "End"
+              ? beats.length - 1
+              : null;
+    if (next === null) return;
+    event.preventDefault();
+    setActive(next);
+    document.getElementById(`profile-tab-${next}`)?.focus();
   }
 
   return (
-    <div>
-      <div className="mt-4 hidden max-w-3xl space-y-4 text-[15px] leading-relaxed text-zinc-500 md:block">
-        <p>
-          A Software Developer and Technical Consultant who transforms business requirements into practical software solutions. Experienced in developing custom ecommerce systems, business applications, and management tools designed to improve workflows and operational efficiency.
-        </p>
-        <p>
-          My work combines full-stack development, system integration, database management, and IT infrastructure. I also bring practical experience in network technologies and solutions from Cisco, TP-Link Omada, Dahua, and VSOL.
-        </p>
+    <div className="mt-8 border border-zinc-200 dark:border-zinc-800">
+      <div role="tablist" aria-label="Profile" className="grid grid-cols-4">
+        {beats.map((item, index) => {
+          const selected = index === active;
+          return (
+            <button
+              key={item.kicker}
+              id={`profile-tab-${index}`}
+              type="button"
+              role="tab"
+              aria-selected={selected}
+              aria-controls="profile-panel"
+              tabIndex={selected ? 0 : -1}
+              onClick={() => setActive(index)}
+              onKeyDown={(event) => move(event, index)}
+              className={`h-12 px-2 text-center font-mono text-[11px] font-medium tracking-[0.12em] whitespace-nowrap uppercase transition-colors sm:h-14 sm:px-4 sm:tracking-[0.16em] ${selected ? "text-foreground" : "text-zinc-400 hover:text-foreground"}`}
+            >
+              {item.kicker}
+            </button>
+          );
+        })}
       </div>
-
-      <div className="md:hidden">
-        <div
-          ref={scroller}
-          onScroll={sync}
-          className="flex snap-x snap-mandatory overflow-x-auto scroll-smooth [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
-          {beats.map((beat, index) => (
-            <article key={beat.kicker} className="w-full shrink-0 snap-start border border-zinc-200 bg-background p-5 dark:border-zinc-800">
-              <p className="font-mono text-3xl text-zinc-300">0{index + 1}</p>
-              <p className="mt-4 font-mono text-[11px] font-medium tracking-[0.16em] text-zinc-400 uppercase">{beat.kicker}</p>
-              <h3 className="mt-2 text-lg font-semibold tracking-tight">{beat.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-zinc-500">{beat.text}</p>
-            </article>
-          ))}
-        </div>
-        <div className="mt-4 flex items-center justify-between gap-4">
-          <p className="font-mono text-[11px] tracking-[0.16em] text-zinc-400 uppercase">Swipe</p>
-          <div className="flex items-center gap-2">
-            {beats.map((beat, index) => (
-              <button
-                key={beat.kicker}
-                type="button"
-                aria-label={beat.kicker}
-                aria-current={index === active ? "true" : undefined}
-                onClick={() => go(index)}
-                className={`h-2 rounded-full transition-all ${index === active ? "w-6 bg-foreground" : "w-2 bg-zinc-300 dark:bg-zinc-700"}`}
-              />
-            ))}
-          </div>
-        </div>
+      <div className="h-px bg-zinc-200 dark:bg-zinc-800">
+        <div className="h-0.5 w-1/4 bg-foreground transition-transform duration-300 ease-out" style={{ transform: `translateX(${active * 100}%)` }} />
+      </div>
+      <div id="profile-panel" role="tabpanel" aria-labelledby={`profile-tab-${active}`} className="grid px-5 py-6 sm:px-8 sm:py-8">
+        {beats.map((item, index) => {
+          const selected = index === active;
+          return (
+            <div key={item.kicker} className={`col-start-1 row-start-1 transition-opacity duration-300 ${selected ? "opacity-100" : "pointer-events-none opacity-0"}`} aria-hidden={selected ? undefined : true}>
+              <p className="font-mono text-[11px] tracking-[0.16em] text-zinc-400">0{index + 1} / 0{beats.length}</p>
+              <h3 className="mt-3 max-w-3xl text-2xl font-medium tracking-tight sm:text-4xl">{item.title}</h3>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-500 sm:text-[15px]">{item.text}</p>
+            </div>
+          );
+        })}
+        <a href="/cv" className="col-start-1 row-start-2 mt-6 inline-flex w-fit border border-foreground px-4 py-2.5 font-mono text-[11px] font-medium tracking-[0.16em] uppercase transition-colors hover:bg-foreground hover:text-background">
+          Download CV
+        </a>
       </div>
     </div>
   );

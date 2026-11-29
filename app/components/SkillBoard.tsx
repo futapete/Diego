@@ -2,21 +2,11 @@
 
 import { useRef, useState, type KeyboardEvent } from "react";
 
-const skillGroups = [
-  { title: "Programming Languages", items: ["JavaScript", "PHP", "Java", "SQL", "C++"] },
-  { title: "Frontend Development", items: ["React.js", "Next.js", "Vue.js", "HTML5", "CSS3", "Tailwind CSS"] },
-  { title: "Backend Development", items: ["Laravel", "CodeIgniter", "Node.js", "Express.js", "REST API Development"] },
-  { title: "Database Management", items: ["MySQL", "SQLite", "Database Design", "Database Integration", "Data Synchronization"] },
-  { title: "Desktop & Application Development", items: ["Electron.js", "React", "Vite", "Desktop Application Integration"] },
-  { title: "Mobile Application Development", items: ["Flutter", "Dart", "Kotlin", "Android Development", "Cross-Platform Application Development"] },
-  { title: "Networking & Infrastructure", items: ["Cisco Networking", "TP-Link Omada", "VLAN Configuration", "Network Troubleshooting", "VPN & WireGuard", "Fiber Optic Networking (VSOL)"] },
-  { title: "Systems & Integrations", items: ["POS & Inventory Systems", "E-commerce Development", "HR & Attendance Systems", "Payment Gateway Integration", "Third-party API Integration", "Biometric Device Integration (ZKTeco / Dahua)"] },
-  { title: "Development Tools", items: ["Git & GitHub", "Visual Studio Code", "Postman", "Linux / Ubuntu", "XAMPP", "VPS Management"] },
-];
+import { skillGroups } from "../data/cv";
 
 export function SkillBoard() {
   const [active, setActive] = useState(0);
-  const group = skillGroups[active];
+  const scroller = useRef<HTMLDivElement>(null);
 
   function move(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     const next =
@@ -32,10 +22,8 @@ export function SkillBoard() {
     if (next === null) return;
     event.preventDefault();
     setActive(next);
-    document.getElementById(`skill-tab-${next}`)?.focus();
+    document.getElementById(`skill-row-${next}`)?.focus();
   }
-
-  const scroller = useRef<HTMLDivElement>(null);
 
   function sync() {
     const el = scroller.current;
@@ -64,77 +52,62 @@ export function SkillBoard() {
 
   return (
     <>
-    <div className="mt-8 md:hidden">
-      <div
-        ref={scroller}
-        onScroll={sync}
-        className="flex snap-x snap-mandatory overflow-x-auto scroll-smooth [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        {skillGroups.map((item, index) => (
-          <article key={item.title} className="w-full shrink-0 snap-start border border-zinc-200 bg-background p-5 dark:border-zinc-800">
-            <p className="font-mono text-3xl text-zinc-300">0{index + 1}</p>
-            <h3 className="mt-4 text-lg font-semibold tracking-tight">{item.title}</h3>
-            <ul className="mt-4 space-y-2">
-              {item.items.map((skill) => (
-                <li key={skill} className="border border-zinc-200 px-3 py-2.5 font-mono text-sm dark:border-zinc-800">{skill}</li>
-              ))}
-            </ul>
-          </article>
-        ))}
-      </div>
-      <div className="mt-4 flex items-center justify-between gap-4">
-        <p className="font-mono text-[11px] tracking-[0.16em] text-zinc-400 uppercase">Swipe</p>
-        <div className="flex items-center gap-2">
-          {skillGroups.map((item, index) => (
+      <div className="mt-8 md:hidden">
+        <div
+          ref={scroller}
+          onScroll={sync}
+          className="flex snap-x snap-mandatory overflow-x-auto border border-zinc-200 scroll-smooth [-ms-overflow-style:none] [scrollbar-width:none] dark:border-zinc-800 [&::-webkit-scrollbar]:hidden"
+        >
+          {skillGroups.map((group, index) => (
+            <article key={group.title} className="w-full shrink-0 snap-start px-5 py-5">
+              <p className="font-mono text-[11px] tracking-[0.14em] text-zinc-400">0{index + 1} / 0{skillGroups.length}</p>
+              <h3 className="mt-2 text-lg font-medium tracking-tight">{group.title}</h3>
+              <p className="mt-4 flex flex-wrap gap-x-2.5 gap-y-1 text-sm">{group.items.join("  ")}</p>
+            </article>
+          ))}
+        </div>
+        <div className="mt-3 flex items-center justify-center gap-1.5">
+          {skillGroups.map((group, index) => (
             <button
-              key={item.title}
+              key={group.title}
               type="button"
-              aria-label={item.title}
+              aria-label={group.title}
               aria-current={index === active ? "true" : undefined}
               onClick={() => go(index)}
-              className={`h-2 rounded-full transition-all ${index === active ? "w-6 bg-foreground" : "w-2 bg-zinc-300 dark:bg-zinc-700"}`}
+              className={`h-1.5 rounded-full transition-all ${index === active ? "w-5 bg-foreground" : "w-1.5 bg-zinc-300 dark:bg-zinc-700"}`}
             />
           ))}
         </div>
       </div>
-    </div>
 
-    <div className="mt-8 hidden gap-6 md:grid md:grid-cols-[minmax(0,280px)_1fr] md:gap-10">
-      <div role="tablist" aria-label="Technical skill groups" className="flex flex-col border border-zinc-200 dark:border-zinc-800">
-        {skillGroups.map((item, index) => {
-          const selected = index === active;
+      <div className="mt-8 hidden border border-zinc-200 md:block dark:border-zinc-800">
+        {skillGroups.map((group, index) => {
+          const selected = active === index;
           return (
             <button
-              key={item.title}
-              id={`skill-tab-${index}`}
+              key={group.title}
+              id={`skill-row-${index}`}
               type="button"
-              role="tab"
-              aria-selected={selected}
-              aria-controls="skill-panel"
-              tabIndex={selected ? 0 : -1}
+              aria-pressed={selected}
               onClick={() => setActive(index)}
               onKeyDown={(event) => move(event, index)}
-              className={`flex items-baseline gap-3 border-b border-zinc-200 px-4 py-3 text-left text-sm last:border-b-0 dark:border-zinc-800 ${selected ? "bg-foreground text-background" : "hover:bg-zinc-100 dark:hover:bg-zinc-900"}`}
+              className={`grid w-full border-b border-l-2 border-zinc-200 px-4 py-3.5 text-left last:border-b-0 md:grid-cols-[16rem_1fr] md:items-baseline md:gap-8 dark:border-zinc-800 ${selected ? "border-l-foreground" : "border-l-transparent hover:border-l-zinc-300 dark:hover:border-l-zinc-600"}`}
             >
-              <span className={`font-mono text-[11px] tracking-[0.16em] ${selected ? "text-background/60" : "text-zinc-400"}`}>0{index + 1}</span>
-              <span className="font-medium">{item.title}</span>
+              <span className="flex items-baseline gap-3">
+                <span className="font-mono text-[11px] tracking-[0.14em] text-zinc-400">0{index + 1}</span>
+                <span className={`text-sm font-medium ${selected ? "text-foreground" : "text-zinc-500"}`}>{group.title}</span>
+              </span>
+              <span className="mt-2 flex flex-wrap gap-x-2.5 gap-y-1 md:mt-0">
+                {group.items.map((item) => (
+                  <span key={item} className="text-sm text-foreground">
+                    {item}
+                  </span>
+                ))}
+              </span>
             </button>
           );
         })}
       </div>
-
-      <div id="skill-panel" role="tabpanel" aria-labelledby={`skill-tab-${active}`} className="min-w-0 border border-zinc-200 p-5 sm:p-8 dark:border-zinc-800">
-        <p className="font-mono text-[11px] tracking-[0.16em] text-zinc-400 uppercase">0{active + 1} / 0{skillGroups.length}</p>
-        <h3 className="mt-3 text-2xl font-medium sm:text-3xl">{group.title}</h3>
-        <ul className="mt-6 grid gap-2 sm:grid-cols-2">
-          {group.items.map((item) => (
-            <li key={item} className="border border-zinc-200 px-3 py-3 font-mono text-sm dark:border-zinc-800">
-              {item}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
     </>
   );
 }

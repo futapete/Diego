@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { Breadcrumb } from "../components/Breadcrumb";
 import { Navigation } from "../components/Navigation";
 import { Footer } from "../components/Footer";
 
@@ -80,7 +81,7 @@ export default function ContactPage() {
     <div className="min-h-screen bg-background text-foreground">
       <Navigation />
       <main className="mx-auto max-w-6xl px-4 pt-20 pb-16 sm:px-5">
-        <p className="font-mono text-[11px] font-medium tracking-[0.16em] text-zinc-400 uppercase">Contact Me</p>
+        <Breadcrumb items={[{ label: "Contact Me" }]} />
         <h1 className="mt-3 max-w-3xl text-3xl font-medium tracking-tight sm:text-5xl md:text-6xl">
           Let&apos;s build.
         </h1>
