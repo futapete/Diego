@@ -7,6 +7,7 @@ import { Footer } from "./components/Footer";
 import { Portrait } from "./components/OwlIllustration";
 import { StackSlider } from "./components/StackSlider";
 import { NextBeat, ServiceDeck } from "./components/HomeBeats";
+import { VisitStats } from "./components/VisitStats";
 
 export default function Home() {
   return (
@@ -37,6 +38,7 @@ export default function Home() {
                   <span className="shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true">↗</span>
                 </Link>
               </div>
+              <VisitStats />
             </div>
             <Portrait />
           </div>
