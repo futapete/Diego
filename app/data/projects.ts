@@ -2,7 +2,7 @@ export const projects = [
   {
     id: 5,
     title: "TaskFlow",
-    description: "Internal work-assignment system for Nexusys Ilocos. Managers assign tasks on the web. Staff complete them on the phone.",
+    description: "Internal work-assignment system for Double K Computer Retail & Services. Managers assign tasks on the web. Staff complete them on the phone.",
     category: "Web + Mobile App",
     status: null,
     image: "/projects/taskflow/web-dashboard.png",
@@ -30,7 +30,7 @@ export const projects = [
       "Completing a daily, weekly, or monthly task rolls the due date forward.",
     ],
     github: null,
-    details: "TaskFlow is the internal work system for Nexusys Ilocos. Managers create and review tasks in a Laravel Blade admin. Staff complete them in an Expo app. A project is optional. Day-to-day work is task-first.\n\nThe API is Laravel 13 with Sanctum tokens for the phone and session auth for the website. Completing a daily, weekly, or monthly task rolls the due date forward and sets the status back to todo. Assignees are notified in the app and by email. The person who created the task is not notified. Guests can download the Android APK from the site. The iOS build is not published.",
+    details: "TaskFlow is the internal work system for Double K Computer Retail & Services. Managers create and review tasks in a Laravel Blade admin. Staff complete them in an Expo app. A project is optional. Day-to-day work is task-first.\n\nThe API is Laravel 13 with Sanctum tokens for the phone and session auth for the website. Completing a daily, weekly, or monthly task rolls the due date forward and sets the status back to todo. Assignees are notified in the app and by email. The person who created the task is not notified. Guests can download the Android APK from the site. The iOS build is not published.",
     docs: {
       problem: "Office staff needed a browser to assign and review work, and field staff needed a phone app rather than the admin screens. Tasks should not require a project. Recurring work should come back after it is completed, and assignees should be told without notifying the person who just created the task.",
       solution: "A Laravel API and Blade site for managers, plus an Expo app for staff. Company tasks can be created without a project. Managers see every task. Everyone else sees work they were assigned, created, or that was shared through a project. Cyclic tasks roll forward on completion.",
