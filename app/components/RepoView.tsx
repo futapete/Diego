@@ -102,7 +102,7 @@ export function RepoView({ project }: { project: Project }) {
           )}
         </div>
 
-        <aside className="lg:sticky lg:top-24">
+        <aside>
           <h2 className="text-sm font-semibold">About</h2>
           <p className="mt-2 text-sm leading-relaxed text-zinc-500">{project.description}</p>
           {project.link && (
