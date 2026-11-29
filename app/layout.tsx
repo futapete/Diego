@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Barlow, IBM_Plex_Sans, JetBrains_Mono, Pixelify_Sans } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const plex = IBM_Plex_Sans({
@@ -54,6 +55,7 @@ export default function RootLayout({
         className={`${plex.variable} ${jetbrains.variable} ${pixel.variable} ${display.variable} font-sans antialiased`}
       >
         {children}
+        <Analytics />
       </body>
     </html>
   );
