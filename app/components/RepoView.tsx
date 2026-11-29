@@ -10,30 +10,19 @@ import { projects } from "../data/projects";
 type Project = (typeof projects)[number];
 
 const languageColor: Record<string, string> = {
-  Laravel: "#FF2D20",
-  Expo: "#4630EB",
-  Blade: "#F05340",
-  Android: "#3DDC84",
-  Inertia: "#9553E9",
-  "Tailwind CSS": "#06B6D4",
-  MySQL: "#4479A1",
-  "REST API Integration": "#6e7781",
-  "Node.js": "#5FA04E",
-  "Express.js": "#6e7781",
-  Electron: "#47848F",
-  React: "#61DAFB",
-  SQLite: "#003B57",
+  PHP: "#4F5D95",
+  TypeScript: "#3178C6",
+  JavaScript: "#f1e05a",
+  Blade: "#f7523f",
+  CSS: "#563d7c",
+  Shell: "#89e051",
+  YAML: "#cb171e",
+  SQL: "#e38c00",
+  HTML: "#e34c26",
 };
-
-function shares(count: number) {
-  const base = Math.floor(100 / count);
-  const extra = 100 - base * count;
-  return Array.from({ length: count }, (_, index) => base + (index < extra ? 1 : 0));
-}
 
 export function RepoView({ project }: { project: Project }) {
   const [tab, setTab] = useState<"code" | "screens">("code");
-  const parts = shares(project.tags.length);
   const surface = project.category.toLowerCase().includes("desktop") ? "desktop" : "web";
 
   return (
@@ -120,17 +109,18 @@ export function RepoView({ project }: { project: Project }) {
               </span>
             ))}
           </div>
-          <div className="mt-6 flex h-2 overflow-hidden rounded-full">
-            {project.tags.map((tag, index) => (
-              <span key={tag} style={{ width: `${parts[index]}%`, backgroundColor: languageColor[tag] ?? "#6e7781" }} />
+          <h2 className="mt-6 text-sm font-semibold">Languages</h2>
+          <div className="mt-3 flex h-2 overflow-hidden rounded-full">
+            {project.languages.map((language) => (
+              <span key={language.name} style={{ width: `${language.share}%`, backgroundColor: languageColor[language.name] ?? "#6e7781" }} />
             ))}
           </div>
           <ul className="mt-3 space-y-1.5">
-            {project.tags.map((tag, index) => (
-              <li key={tag} className="flex items-center gap-2 text-xs text-zinc-500">
-                <span className="size-2 rounded-full" style={{ backgroundColor: languageColor[tag] ?? "#6e7781" }} />
-                <span className="text-foreground">{tag}</span>
-                <span className="ml-auto">{parts[index]}%</span>
+            {project.languages.map((language) => (
+              <li key={language.name} className="flex items-center gap-2 text-xs text-zinc-500">
+                <span className="size-2 rounded-full" style={{ backgroundColor: languageColor[language.name] ?? "#6e7781" }} />
+                <span className="text-foreground">{language.name}</span>
+                <span className="ml-auto">{language.share.toFixed(1)}%</span>
               </li>
             ))}
           </ul>

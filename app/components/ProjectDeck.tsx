@@ -18,9 +18,9 @@ export function ProjectDeck() {
               <h2 className="mt-2 text-xl font-semibold tracking-tight">{project.title}</h2>
               <p className="mt-2 text-sm leading-relaxed text-zinc-500">{project.description}</p>
               <div className="mt-4 flex flex-wrap gap-2">
-                {project.tags.slice(0, 3).map((tag) => (
-                  <span key={tag} className="border border-zinc-200 px-2 py-1 font-mono text-[10px] font-medium tracking-[0.12em] text-zinc-500 uppercase dark:border-zinc-700">
-                    {tag}
+                {project.languages.map((language) => (
+                  <span key={language.name} className="border border-zinc-200 px-2 py-1 font-mono text-[10px] font-medium tracking-[0.12em] text-zinc-500 uppercase dark:border-zinc-700">
+                    {language.name}
                   </span>
                 ))}
                 {project.status && (

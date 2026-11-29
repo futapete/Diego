@@ -21,6 +21,14 @@ export const projects = [
       "/projects/taskflow/mobile-settings.jpg"
     ],
     tags: ["Laravel", "Expo", "MySQL", "Blade"],
+    languages: [
+      { name: "PHP", share: 68.6 },
+      { name: "TypeScript", share: 28.2 },
+      { name: "Shell", share: 1.7 },
+      { name: "YAML", share: 0.7 },
+      { name: "JavaScript", share: 0.6 },
+      { name: "CSS", share: 0.3 },
+    ],
     link: "https://taskflow.kg3itw.com",
     flow: [
       "A manager creates a company task. A project is optional.",
@@ -81,6 +89,13 @@ export const projects = [
       "/projects/doublek/login.png"
     ],
     tags: ["Laravel", "Inertia", "React", "Tailwind CSS"],
+    languages: [
+      { name: "TypeScript", share: 43.5 },
+      { name: "PHP", share: 32.1 },
+      { name: "Blade", share: 13.5 },
+      { name: "JavaScript", share: 6.8 },
+      { name: "CSS", share: 4.1 },
+    ],
     link: "https://doublek.kg3itw.com",
     flow: [
       "OSPOS items, stock, and prices sync every five minutes.",
@@ -126,6 +141,12 @@ export const projects = [
     ],
     status: null,
     tags: ["Laravel", "MySQL", "Tailwind CSS"],
+    languages: [
+      { name: "Blade", share: 47.3 },
+      { name: "PHP", share: 35.5 },
+      { name: "JavaScript", share: 8.9 },
+      { name: "CSS", share: 8.2 },
+    ],
     link: "https://kg3itw.com",
     flow: [
       "A shopper browses parts, checks a PC build, or places cameras on a floor plan.",
@@ -164,6 +185,11 @@ $selectedShippingMethod = request()->input('shipping_method', 'spx') === 'spx'
     ],
     status: null,
     tags: ["Electron", "React", "Express.js", "SQLite"],
+    languages: [
+      { name: "JavaScript", share: 84.5 },
+      { name: "CSS", share: 13.2 },
+      { name: "SQL", share: 2.2 },
+    ],
     link: null,
     flow: [
       "Electron opens the React screens and starts the local Express API.",
