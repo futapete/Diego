@@ -22,10 +22,8 @@ export const projects = [
     ],
     tags: ["Laravel", "Expo", "MySQL", "Blade"],
     languages: [
-      { name: "PHP", share: 68.6 },
-      { name: "TypeScript", share: 28.2 },
-      { name: "Shell", share: 1.7 },
-      { name: "YAML", share: 0.7 },
+      { name: "PHP", share: 70.2 },
+      { name: "TypeScript", share: 28.9 },
       { name: "JavaScript", share: 0.6 },
       { name: "CSS", share: 0.3 },
     ],
@@ -142,7 +140,7 @@ export const projects = [
     status: null,
     tags: ["Laravel", "MySQL", "Tailwind CSS"],
     languages: [
-      { name: "Blade", share: 47.3 },
+      { name: "Blade", share: 47.4 },
       { name: "PHP", share: 35.5 },
       { name: "JavaScript", share: 8.9 },
       { name: "CSS", share: 8.2 },

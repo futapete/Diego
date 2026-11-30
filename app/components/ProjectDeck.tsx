@@ -9,7 +9,7 @@ export function ProjectDeck({ views }: { views: Record<string, number | null> })
         <article key={project.id} className="min-w-0 border border-zinc-200 bg-background dark:border-zinc-800">
           <Link href={`/projects/${project.id}`} className="group block">
             <div className="overflow-hidden border-b border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900">
-              <img src={project.image} alt="" className={`aspect-[2/1] w-full object-center transition duration-500 group-hover:scale-[1.02] group-active:scale-[1.03] ${project.category.toLowerCase().includes("desktop") ? "object-contain" : "object-cover"}`} />
+              <img src={project.image} alt="" className={project.title === "TaskFlow" ? "h-auto w-full" : `aspect-[2/1] w-full object-center transition duration-500 group-hover:scale-[1.02] group-active:scale-[1.03] ${project.category.toLowerCase().includes("desktop") ? "object-contain" : "object-cover"}`} />
             </div>
             <div className="p-4 sm:p-5">
               <div className="flex items-baseline justify-between gap-3">
