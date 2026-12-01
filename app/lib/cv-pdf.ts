@@ -106,6 +106,12 @@ export async function buildCvPdf() {
     draw(item.org, 10, regular, ink, 2);
     draw(item.when, 9, regular, muted, 6);
     paragraph(item.body, 10, 14, regular, ink, 4);
+    if (item.thesis) {
+      const detail = `${item.thesis.kicker} — ${item.thesis.title} (${item.thesis.tech.join(", ")})`;
+      const rows = wrap(detail, regular, 10, contentWidth);
+      need(rows.length * 14 + 4);
+      paragraph(detail, 10, 14, regular, ink, 4);
+    }
   }
 
   section("Technical skills");

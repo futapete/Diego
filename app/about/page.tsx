@@ -33,7 +33,7 @@ export default function AboutPage() {
 
         <section id="experience" className="scroll-mt-24 border-t border-zinc-200 py-12 dark:border-zinc-800">
           <h2 className="text-2xl font-medium">Work Experience</h2>
-          <CareerTimeline items={experience} />
+          <CareerTimeline items={experience} collapsible />
         </section>
 
         <section id="education" className="scroll-mt-24 border-t border-zinc-200 py-12 dark:border-zinc-800">
