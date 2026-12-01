@@ -24,8 +24,11 @@ export function VisitStats() {
     }
   }, [])
 
-  const week = stats?.days.slice(-7) ?? []
+  const recent = stats?.days.slice(-7) ?? []
+  const firstLive = recent.findIndex((day) => day.visitors > 0 || day.pageviews > 0)
+  const week = firstLive > 0 ? recent.slice(firstLive) : recent
   const pagesPerVisit = stats && stats.visitors > 0 ? stats.pageviews / stats.visitors : null
+  const range = week.length > 0 && week.length < 7 ? `Since ${weekday(week[0].date)}` : "Last 7 days"
 
   return (
     <section
@@ -59,7 +62,7 @@ export function VisitStats() {
         />
       </div>
       <p className="mt-2 font-mono text-[10px] leading-relaxed tracking-[0.12em] text-zinc-400">
-        {stats ? `Last 7 days · Top page: ${stats.topPage ?? "Home"} · via Vercel Analytics` : "Last 7 days · via Vercel Analytics"}
+        {stats ? `${range} · Top page: ${stats.topPage ?? "Home"} · via Vercel Analytics` : "Last 7 days · via Vercel Analytics"}
       </p>
     </section>
   )
