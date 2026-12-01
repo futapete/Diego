@@ -42,7 +42,7 @@ export function RepoView({ project, views }: { project: Project; views: number |
       <div className="mt-5 flex gap-1 border-b border-zinc-200 dark:border-zinc-800">
         {(
           [
-            ["code", "Code"],
+            ["code", "Snippets"],
             ["screens", "Screenshots"],
           ] as const
         ).map(([id, label]) => {

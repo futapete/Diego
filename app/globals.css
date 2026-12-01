@@ -243,15 +243,6 @@ samp {
   }
 }
 
-.dot-field {
-  background-image: radial-gradient(circle, rgb(0 0 0 / 0.16) 1px, transparent 1.2px);
-  background-size: 16px 16px;
-}
-
-.dark .dot-field {
-  background-image: radial-gradient(circle, rgb(255 255 255 / 0.16) 1px, transparent 1.2px);
-}
-
 .role-caret {
   animation: role-blink 1s steps(1) infinite;
 }

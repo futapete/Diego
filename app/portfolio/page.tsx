@@ -21,7 +21,7 @@ export default async function PortfolioPage() {
         <Breadcrumb items={[{ label: "Portfolio" }]} />
         <h1 className="mt-3 max-w-3xl text-3xl font-medium tracking-tight sm:text-5xl md:text-6xl">Selected work.</h1>
         <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-zinc-500">
-          Ecommerce storefronts, a web and mobile task app, and a desktop business suite. Open a project for the gallery, the problem it solves, and a code snippet.
+          Ecommerce storefronts, a web and mobile task app, and a desktop business suite. Open a project for the gallery, the problem it solves, and snippets.
         </p>
         <div className="mt-12">
           <ProjectDeck views={views} />
