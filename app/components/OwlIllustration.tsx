@@ -65,7 +65,7 @@ export function Portrait() {
   }
 
   return (
-    <div className="pointer-events-none relative z-10 mx-auto flex w-full max-w-[280px] items-end justify-center [perspective:900px] md:mx-0 md:h-full md:max-w-none md:justify-end">
+    <div className="pointer-events-none relative z-[1] mx-auto flex w-full items-end justify-center [perspective:900px] lg:mx-0 lg:h-full lg:min-h-0 lg:justify-end">
       <div className="glow-warm pointer-events-none absolute inset-x-8 top-16 bottom-10 rounded-full bg-yellow-400/40 blur-3xl transition-opacity duration-500" aria-hidden />
       <div className="glow-neon pointer-events-none absolute inset-x-2 top-10 bottom-6 rounded-full bg-fuchsia-500/50 opacity-0 blur-3xl transition-opacity duration-500" aria-hidden />
       <div className="glow-neon pointer-events-none absolute inset-x-10 top-24 bottom-4 rounded-full bg-cyan-400/40 opacity-0 blur-3xl transition-opacity duration-500" aria-hidden />
@@ -78,7 +78,7 @@ export function Portrait() {
         onLoad={paint}
         onPointerMove={onMove}
         onPointerLeave={onLeave}
-        className="portrait-idle pointer-events-auto relative h-auto w-full object-contain object-bottom md:h-full md:w-auto"
+        className="portrait-idle pointer-events-auto relative h-auto w-full object-contain object-bottom lg:h-full lg:w-auto lg:max-h-full lg:max-w-full"
       />
     </div>
   );

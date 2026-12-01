@@ -15,12 +15,12 @@ export default function Home() {
       <Navigation />
 
       <main className="mx-auto max-w-6xl px-4 pt-24 pb-16 sm:px-5 sm:pt-28">
-        <section id="top" className="gta-hero relative pb-10">
-          <div className="relative z-10 grid items-stretch gap-8 md:grid-cols-[minmax(0,1fr)_360px] md:gap-8">
-            <GtaViBackdrop />
-            <div className="relative z-10 flex flex-col gap-6 pb-4">
-              <div className="hero-copy max-w-xl">
-                <h1 className="font-[family-name:var(--font-display)] text-5xl leading-[0.95] font-medium tracking-tight sm:text-6xl md:text-7xl">
+        <section id="top" className="gta-hero relative pb-8">
+          <GtaViBackdrop />
+          <div className="relative z-10 grid items-stretch gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(320px,46%)] lg:gap-10 xl:gap-12">
+            <div className="relative z-10 flex min-h-0 min-w-0 flex-col gap-6 lg:pb-10">
+              <div className="hero-copy w-full lg:max-w-xl">
+                <h1 className="font-[family-name:var(--font-display)] text-5xl leading-[0.95] font-medium tracking-tight lg:text-7xl">
                   Diego Yodico
                 </h1>
                 <RoleTypewriter />
@@ -28,12 +28,12 @@ export default function Home() {
                   Building practical digital solutions through software development, system integration, and technology.
                 </p>
               </div>
-              <div className="hero-actions grid w-full max-w-xl grid-cols-2 items-stretch gap-3">
-                <Link href="/portfolio" className="group flex h-12 items-center justify-between gap-2 border border-foreground bg-foreground px-3 text-xs font-medium whitespace-nowrap text-background active:translate-y-0.5 sm:h-[52px] sm:px-5 sm:text-sm">
+              <div className="hero-actions grid w-full grid-cols-2 items-stretch gap-3 lg:max-w-xl">
+                <Link href="/portfolio" className="group flex h-12 items-center justify-between gap-2 border border-foreground bg-foreground px-3 text-xs font-medium whitespace-nowrap text-background active:translate-y-0.5 lg:h-[52px] lg:px-5 lg:text-sm">
                   <span>View Portfolio</span>
                   <span className="shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true">↗</span>
                 </Link>
-                <Link href="/contact" className="group flex h-12 items-center justify-between gap-2 border border-zinc-300 bg-background px-3 text-xs font-medium whitespace-nowrap text-foreground active:translate-y-0.5 sm:h-[52px] sm:px-5 sm:text-sm dark:border-zinc-700">
+                <Link href="/contact" className="group flex h-12 items-center justify-between gap-2 border border-zinc-300 bg-background px-3 text-xs font-medium whitespace-nowrap text-foreground active:translate-y-0.5 lg:h-[52px] lg:px-5 lg:text-sm dark:border-zinc-700">
                   <span>Contact Me</span>
                   <span className="shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true">↗</span>
                 </Link>
@@ -44,7 +44,7 @@ export default function Home() {
           </div>
         </section>
 
-        <div className="border-y border-zinc-200 dark:border-zinc-800">
+        <div className="relative z-20 border-y border-zinc-200 bg-background dark:border-zinc-800">
           <StackSlider />
         </div>
 
@@ -82,7 +82,7 @@ const windBands = [0, 1, 2, 3, 4];
 
 function GtaViBackdrop() {
   return (
-    <div aria-hidden className="gta-sky pointer-events-none absolute -top-16 right-0 bottom-0 left-1/2 z-0 w-screen -translate-x-1/2 overflow-hidden sm:-top-[4.5rem]">
+    <div aria-hidden className="gta-sky pointer-events-none absolute -top-16 right-0 bottom-8 left-1/2 z-0 w-screen -translate-x-1/2 overflow-hidden sm:-top-[4.5rem]">
       {windBands.map((band) => (
         <div key={band} className="gta-strip" style={{ top: `${band * 20}%`, transitionDelay: `${band * 0.12}s` }}>
           <img src="/vice-sunset.jpg" alt="" style={{ top: `${-band * (20 / 24) * 100}%` }} />
@@ -129,12 +129,12 @@ function RoleTypewriter() {
   const lines = text.split("\n");
 
   return (
-    <p className="mt-1 max-w-xl text-xl leading-tight font-medium sm:text-2xl md:text-3xl" aria-label="Software Developer and Technical Consultant">
+    <p className="mt-1 max-w-full text-xl leading-tight font-medium lg:text-3xl" aria-label="Software Developer and Technical Consultant">
       <span className="block h-[1.25em] overflow-hidden">
         {lines[0]}
         {lines.length === 1 && <span className="role-caret">|</span>}
       </span>
-      <span className="block h-[1.25em] overflow-hidden text-base sm:text-lg md:text-xl">
+      <span className="block h-[1.25em] overflow-hidden text-base lg:text-xl">
         {lines[1] ?? ""}
         {lines.length > 1 && <span className="role-caret">|</span>}
       </span>

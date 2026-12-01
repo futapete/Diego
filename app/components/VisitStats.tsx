@@ -31,7 +31,7 @@ export function VisitStats() {
     <section
       ref={seen.ref}
       aria-label="Visitors"
-      className="w-full max-w-xl transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_28px_-18px_rgba(0,0,0,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:hover:shadow-none"
+      className="w-full transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_28px_-18px_rgba(0,0,0,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:hover:shadow-none lg:max-w-xl"
     >
       <div className="grid grid-cols-[2fr_3fr] grid-rows-[auto_auto_auto_auto] border border-zinc-200 dark:border-zinc-800">
         <Stat
@@ -172,6 +172,7 @@ function Sparkline({
       )}
       <svg
         viewBox={`0 0 ${width} ${height}`}
+        preserveAspectRatio="none"
         className="h-8 w-full"
         onPointerMove={nearest}
         onPointerLeave={() => setHover(null)}
