@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Navigation } from "./components/Navigation";
 import { Footer } from "./components/Footer";
@@ -10,15 +10,51 @@ import { NextBeat, ServiceDeck } from "./components/HomeBeats";
 import { VisitStats } from "./components/VisitStats";
 
 export default function Home() {
+  const heroRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const hero = heroRef.current;
+    if (!hero) return;
+
+    function place() {
+      const photo = hero?.querySelector<HTMLImageElement>("[data-portrait]");
+      if (!hero || !photo) return;
+      const heroBox = hero.getBoundingClientRect();
+      const photoBox = photo.getBoundingClientRect();
+      if (!heroBox.width || !heroBox.height) return;
+      const x = ((photoBox.left + photoBox.width / 2 - heroBox.left) / heroBox.width) * 100;
+      const y = ((photoBox.top + photoBox.height / 2 - heroBox.top) / heroBox.height) * 100;
+      const photoBottom = Math.max(0, heroBox.bottom - photoBox.bottom);
+      hero.style.setProperty("--x", `${x}%`);
+      hero.style.setProperty("--y", `${y}%`);
+      hero.style.setProperty("--photo-bottom", `${photoBottom}px`);
+    }
+
+    place();
+    const observer = new ResizeObserver(place);
+    observer.observe(hero);
+    const photo = hero.querySelector<HTMLImageElement>("[data-portrait]");
+    if (photo) observer.observe(photo);
+    window.addEventListener("resize", place);
+    photo?.addEventListener("load", place);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", place);
+      photo?.removeEventListener("load", place);
+    };
+  }, []);
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navigation />
 
-      <main className="mx-auto max-w-6xl px-4 pt-24 pb-16 sm:px-5 sm:pt-28">
-        <section id="top" className="gta-hero relative pb-8">
-          <GtaViBackdrop />
-          <div className="relative z-10 grid items-stretch gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(320px,46%)] lg:gap-10 xl:gap-12">
-            <div className="relative z-10 flex min-h-0 min-w-0 flex-col gap-6 lg:pb-10">
+      <main className="pb-16">
+        <section id="top" ref={heroRef} className="gta-hero relative mb-8 overflow-hidden pt-24 sm:pt-28">
+          <div aria-hidden className="sunset-reveal pointer-events-none absolute inset-x-0 top-0 z-0">
+            <img src="/vice-sunset.jpg" alt="" className="h-full w-full object-cover object-bottom" />
+          </div>
+          <div className="relative z-10 mx-auto grid max-w-6xl items-end gap-8 px-4 sm:px-5 lg:grid-cols-[minmax(0,1fr)_minmax(240px,34%)] lg:gap-10 xl:gap-12">
+            <div className="relative z-10 flex min-h-0 min-w-0 flex-col gap-6">
               <div className="hero-copy w-full lg:max-w-xl">
                 <h1 className="font-[family-name:var(--font-display)] text-5xl leading-[0.95] font-medium tracking-tight lg:text-7xl">
                   Diego Yodico
@@ -44,6 +80,7 @@ export default function Home() {
           </div>
         </section>
 
+        <div className="mx-auto max-w-6xl px-4 sm:px-5">
         <div className="relative z-20 border-y border-zinc-200 bg-background dark:border-zinc-800">
           <StackSlider />
         </div>
@@ -72,22 +109,9 @@ export default function Home() {
           <SectionHeading title="Next" href="/contact" action="Contact me ↗" />
           <NextBeat />
         </section>
+        </div>
       </main>
       <Footer />
-    </div>
-  );
-}
-
-const windBands = [0, 1, 2, 3, 4];
-
-function GtaViBackdrop() {
-  return (
-    <div aria-hidden className="gta-sky pointer-events-none absolute -top-16 right-0 bottom-8 left-1/2 z-0 w-screen -translate-x-1/2 overflow-hidden sm:-top-[4.5rem]">
-      {windBands.map((band) => (
-        <div key={band} className="gta-strip" style={{ top: `${band * 20}%`, transitionDelay: `${band * 0.12}s` }}>
-          <img src="/vice-sunset.jpg" alt="" style={{ top: `${-band * (20 / 24) * 100}%` }} />
-        </div>
-      ))}
     </div>
   );
 }

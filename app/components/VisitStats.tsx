@@ -28,15 +28,13 @@ export function VisitStats() {
   const firstLive = recent.findIndex((day) => day.visitors > 0 || day.pageviews > 0)
   const week = firstLive > 0 ? recent.slice(firstLive) : recent
   const pagesPerVisit = stats && stats.visitors > 0 ? stats.pageviews / stats.visitors : null
-  const range = week.length > 0 && week.length < 7 ? `Since ${weekday(week[0].date)}` : "Last 7 days"
-
   return (
     <section
       ref={seen.ref}
       aria-label="Visitors"
-      className="w-full transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_28px_-18px_rgba(0,0,0,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:hover:shadow-none lg:max-w-xl"
+      className="w-full lg:max-w-xl"
     >
-      <div className="grid grid-cols-[2fr_3fr] grid-rows-[auto_auto_auto_auto] border border-zinc-200 dark:border-zinc-800">
+      <div className="grid grid-cols-[2fr_3fr] grid-rows-[auto_auto_auto_auto]">
         <Stat
           label="Visitors"
           total={stats?.visitors}
@@ -61,8 +59,8 @@ export function VisitStats() {
           field="pageviews"
         />
       </div>
-      <p className="mt-2 font-mono text-[10px] leading-relaxed tracking-[0.12em] text-zinc-400">
-        {stats ? `${range} · Top page: ${stats.topPage ?? "Home"} · via Vercel Analytics` : "Last 7 days · via Vercel Analytics"}
+      <p className="hero-note mt-2 font-mono text-[10px] leading-relaxed tracking-[0.12em] text-zinc-400">
+        via Vercel Analytics
       </p>
     </section>
   )
@@ -90,7 +88,7 @@ function Stat({
   const shown = useCountUp(total, active, reduce)
 
   return (
-    <div className={`row-span-4 grid grid-rows-subgrid gap-y-2 px-3 py-4 sm:px-5 sm:py-5 ${invert ? "border-r border-zinc-200 bg-foreground text-background dark:border-zinc-800" : "bg-background"}`}>
+    <div className={`row-span-4 grid grid-rows-subgrid gap-y-2 px-3 py-4 sm:px-5 sm:py-5 ${invert ? "border border-foreground bg-foreground text-background" : "border border-l-0 border-zinc-300 bg-background dark:border-zinc-700"}`}>
       <p className="self-end font-[family-name:var(--font-display)] text-3xl leading-none font-medium tracking-tight tabular-nums sm:text-5xl">
         {shown == null ? "—" : number.format(shown)}
       </p>
