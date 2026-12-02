@@ -18,10 +18,15 @@ export default function Home() {
 
     function place() {
       const photo = hero?.querySelector<HTMLImageElement>("[data-portrait]");
+      const stack = hero?.querySelector<HTMLElement>("[data-hero-stack]");
       if (!hero || !photo) return;
       const heroBox = hero.getBoundingClientRect();
       const photoBox = photo.getBoundingClientRect();
+      const stackBox = stack?.getBoundingClientRect();
       if (!heroBox.width || !heroBox.height) return;
+      if (stackBox?.height) {
+        hero.style.setProperty("--portrait-max-h", `${Math.round(stackBox.height)}px`);
+      }
       const x = ((photoBox.left + photoBox.width / 2 - heroBox.left) / heroBox.width) * 100;
       const y = ((photoBox.top + photoBox.height / 2 - heroBox.top) / heroBox.height) * 100;
       const photoBottom = Math.max(0, heroBox.bottom - photoBox.bottom);
@@ -34,7 +39,9 @@ export default function Home() {
     const observer = new ResizeObserver(place);
     observer.observe(hero);
     const photo = hero.querySelector<HTMLImageElement>("[data-portrait]");
+    const stack = hero.querySelector<HTMLElement>("[data-hero-stack]");
     if (photo) observer.observe(photo);
+    if (stack) observer.observe(stack);
     window.addEventListener("resize", place);
     photo?.addEventListener("load", place);
     return () => {
@@ -53,8 +60,8 @@ export default function Home() {
           <div aria-hidden className="sunset-reveal pointer-events-none absolute inset-x-0 top-0 z-0">
             <img src="/vice-sunset.jpg" alt="" className="h-full w-full object-cover object-bottom" />
           </div>
-          <div className="relative z-10 mx-auto grid max-w-6xl items-end gap-8 px-4 sm:px-5 lg:grid-cols-[minmax(0,1fr)_minmax(240px,34%)] lg:gap-10 xl:gap-12">
-            <div className="relative z-10 flex min-h-0 min-w-0 flex-col gap-6">
+          <div className="relative z-10 mx-auto grid max-w-6xl items-end gap-8 px-4 sm:px-5 lg:grid-cols-[minmax(0,1fr)_minmax(240px,36%)] lg:gap-10 xl:gap-12">
+            <div data-hero-stack className="relative z-10 flex min-h-0 min-w-0 flex-col gap-6">
               <div className="hero-copy w-full lg:max-w-xl">
                 <h1 className="font-[family-name:var(--font-display)] text-5xl leading-[0.95] font-medium tracking-tight lg:text-7xl">
                   Diego Yodico

@@ -77,7 +77,7 @@ export function Portrait() {
         onLoad={paint}
         onPointerMove={onMove}
         onPointerLeave={onLeave}
-        className="portrait-idle pointer-events-auto relative h-auto w-auto max-h-[280px] max-w-[72%] object-contain object-bottom sm:max-h-[320px] lg:max-h-[420px] lg:max-w-full"
+        className="portrait-idle pointer-events-auto relative h-auto w-auto max-h-[min(72vw,380px)] max-w-[min(82%,360px)] object-contain object-bottom sm:max-h-[400px] sm:max-w-[min(78%,400px)] lg:max-h-[var(--portrait-max-h,32rem)] lg:w-auto lg:max-w-full"
       />
     </div>
   );
